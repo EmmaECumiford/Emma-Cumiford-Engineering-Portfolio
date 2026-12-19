@@ -43,8 +43,7 @@
     <ul>
       <li>Leading the Lunabotics team as Vice President of Next Level Devils, coordinating the mechanical, electrical, electronics and software subteams</li>
       <li>Contributing to the Preliminary Design Review (PDR) and the Project Management Plan (PMP)</li>
-      <!-- EDIT: add your own design work this season -->
-      <li>Your design work this season</li>
+      <li>Building the robot's whole software infrastructure, which ties together communications, perception, mapping, path planning and motor control</li>
     </ul>
 
     <h2>The robot</h2>
@@ -61,6 +60,37 @@
       <!-- EDIT: adjust the caption if this diagram shows something different -->
       <figcaption>How the robot's functions break down across subsystems.</figcaption>
     </figure>
+
+    <h2>Software architecture</h2>
+    <p>I'm designing the robot's software stack from the top down, starting with the layer that decides what the robot should be doing at any moment.</p>
+
+    <h3>Mission manager</h3>
+    <p>The mission manager is the robot's decision-making layer. It never drives motors itself. It sequences the run, checks whether each step worked, and tells navigation, excavation and deposition when to start and stop. I chose a hybrid design: a finite state machine for the mission phases, with a behavior tree inside each phase for the detailed logic and recovery. The state machine keeps the mission easy to read, and the behavior trees handle the messy cases, like a jammed excavator or a blocked path.</p>
+    <ol>
+      <li>Startup: self-test the sensors, motors and comms</li>
+      <li>Localize: find the robot's position and heading in the arena</li>
+      <li>Navigate to the dig zone</li>
+      <li>Excavate until the bin is full</li>
+      <li>Navigate to the construction zone</li>
+      <li>Deposit regolith to build the berm, then repeat from step 3</li>
+      <li>End of run: stop the mechanisms, park, and send final telemetry</li>
+    </ol>
+    <p>Any state can drop into recovery when something fails, into a safe stop if the fault can't be fixed or comms are lost, or into teleop if the operator takes over.</p>
+    <p>A few rules guide the design:</p>
+    <ul>
+      <li>Every state has a timeout, so nothing can hang forever.</li>
+      <li>Every failure has a defined path: recovery, then a retry limit, then a safe stop.</li>
+      <li>Near the end of a run, the robot stops starting new dig cycles and finishes its current dump, so it never ends with a full bin.</li>
+      <li>Software reacts to the hardware e-stop but never replaces it.</li>
+    </ul>
+
+    <h3>Perception, localization and mapping (researching now)</h3>
+    <p>I'm currently researching how the robot will see and track itself using lidar, an ESP32 and the Jetson Nano:</p>
+    <ul>
+      <li><strong>Perception:</strong> turning lidar scans into obstacles like rocks and craters, and detecting arena markers if the guidebook allows them</li>
+      <li><strong>Localization:</strong> fusing wheel odometry and IMU data with lidar or marker position fixes to estimate the robot's position and heading</li>
+      <li><strong>Mapping:</strong> a layered costmap that combines the known arena layout with the hazards the robot detects as it drives</li>
+    </ul>
 
     <h2>Performance targets</h2>
     <p>We set technical performance measures to track the design against all season:</p>
@@ -93,9 +123,13 @@
     <h2>Build log</h2>
     <!-- Add the newest update at the TOP: copy one <li> block -->
     <ul class="timeline">
-      <!-- EDIT: put the real month here, and move this entry if it happened before the PDR -->
       <li>
-        <p class="when">Fall 2026</p>
+        <p class="when">Dec 2026</p>
+        <h3>Software architecture</h3>
+        <p>Designed the mission manager as a hybrid state machine and behavior tree. Now researching lidar-based perception, localization and mapping.</p>
+      </li>
+      <li>
+        <p class="when">Dec 2026</p>
         <h3>Accepted to compete</h3>
         <p>Our team was accepted by NASA to compete in the 2026–2027 Lunabotics Challenge.</p>
       </li>
@@ -120,7 +154,7 @@
     <p>Still in progress. Results will go here after design reviews and competition.</p>
 
     <h2>Tools</h2>
-    <ul class="tags"><li>Systems engineering</li><li>Autonomy</li><li>Technical writing</li><li>Team leadership</li></ul>
+    <ul class="tags"><li>Systems engineering</li><li>Software architecture</li><li>Autonomy</li><li>Technical writing</li><li>Team leadership</li></ul>
   </main>
 
   <footer class="footer">
