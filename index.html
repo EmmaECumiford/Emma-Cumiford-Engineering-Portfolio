@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Emma Cumiford | Robotics Engineering</title>
   <meta name="description" content="Robotics engineering portfolio of Emma Cumiford, Arizona State University.">
-  <!-- Free font from Google Fonts -->
+  <!-- Free fonts from Google Fonts: Michroma (wide headings) + Inter (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,12 +16,12 @@
   <!-- ===== NAVIGATION ===== -->
   <header class="nav">
     <div class="container nav-inner">
-      <a href="#top" class="logo">EC</a>
+      <a href="#top" class="logo">EMMA C.</a>
       <nav>
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
+        <a href="resume.pdf" class="nav-box" target="_blank">Resume</a>
       </nav>
     </div>
   </header>
@@ -29,18 +29,138 @@
   <main id="top">
 
     <!-- ===== HERO ===== -->
+    <!-- Add a photo as images/hero.jpg and it shows up behind this automatically -->
     <section class="hero">
       <div class="container">
-        <p class="eyebrow">Robotics Engineering · Arizona State University</p>
-        <h1>Emma Cumiford</h1>
-        <p class="lead">
-          <!-- EDIT: one or two sentences about what you build and care about -->
-          I design and build robotic systems, from mechanisms and motor control to embedded software.
-        </p>
-        <div class="buttons">
-          <a href="#projects" class="btn btn-primary">View projects</a>
-          <!-- EDIT: put your resume in the repo as resume.pdf -->
-          <a href="resume.pdf" class="btn btn-outline" target="_blank">Resume</a>
+        <div class="hero-content">
+          <p class="label">Robotics Engineering · ASU</p>
+          <h1>Emma<br>Cumiford</h1>
+          <p>
+            <!-- EDIT -->
+            I design and build robotic systems, from mechanisms and motor
+            control to embedded software. Currently working on NASA Lunabotics
+            and a self-balancing work bench.
+          </p>
+          <div class="buttons">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-outline">Contact</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STAT CARDS ===== -->
+    <section class="stats">
+      <div class="container stats-grid">
+        <!-- EDIT: three quick facts about you -->
+        <div class="stat">
+          <!-- gear icon -->
+          <svg viewBox="0 0 48 48" fill="none" stroke-width="1.5">
+            <circle cx="24" cy="24" r="7"/>
+            <path d="M24 4v6M24 38v6M4 24h6M38 24h6M9.9 9.9l4.2 4.2M33.9 33.9l4.2 4.2M9.9 38.1l4.2-4.2M33.9 14.1l4.2-4.2"/>
+            <circle cx="24" cy="24" r="14"/>
+          </svg>
+          <h3>Focus</h3>
+          <p class="stat-value">Robotics</p>
+          <p>Mechanisms &amp; control</p>
+        </div>
+        <div class="stat">
+          <!-- chip icon -->
+          <svg viewBox="0 0 48 48" fill="none" stroke-width="1.5">
+            <rect x="13" y="13" width="22" height="22" rx="2"/>
+            <rect x="19" y="19" width="10" height="10"/>
+            <path d="M18 6v7M24 6v7M30 6v7M18 35v7M24 35v7M30 35v7M6 18h7M6 24h7M6 30h7M35 18h7M35 24h7M35 30h7"/>
+          </svg>
+          <h3>Hardware</h3>
+          <p class="stat-value">Embedded</p>
+          <p>Motor control boards</p>
+        </div>
+        <div class="stat">
+          <!-- rocket icon -->
+          <svg viewBox="0 0 48 48" fill="none" stroke-width="1.5">
+            <path d="M24 4c7 6 10 14 8 24h-16c-2-10 1-18 8-24z"/>
+            <circle cx="24" cy="18" r="3.5"/>
+            <path d="M16 28l-6 6 7 1M32 28l6 6-7 1M20 36l4 8 4-8"/>
+          </svg>
+          <h3>NASA</h3>
+          <p class="stat-value">Lunabotics</p>
+          <p>2026–2027 Challenge</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FEATURED PROJECTS ===== -->
+    <section id="projects" class="section">
+      <div class="container">
+
+        <!-- Project 1: text left, image right -->
+        <div class="feature">
+          <div class="feature-text">
+            <p class="label">Project 01</p>
+            <h2>Lunabotics</h2>
+            <p>
+              <!-- EDIT --> Two or three sentences: what the robot does, what
+              you were responsible for, and a result.
+            </p>
+            <ul class="tags"><li>CAD</li><li>Systems design</li><li>PDR</li></ul>
+            <div class="buttons">
+              <a href="projects/lunabotics.html" class="btn btn-primary">View Project</a>
+            </div>
+          </div>
+          <div class="feature-img">
+            <!-- EDIT: replace with <img src="images/lunabotics.jpg" alt="Lunabotics robot"> -->
+            <div class="placeholder">Project photo</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- glowing wave divider -->
+      <svg class="wave" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 110 C200 10 400 210 720 110 S1240 10 1440 110" opacity="0.9"/>
+        <path d="M0 120 C220 30 420 200 720 100 S1220 30 1440 120" opacity="0.6"/>
+        <path d="M0 100 C180 0 440 220 720 120 S1260 0 1440 100" opacity="0.5"/>
+        <path d="M0 130 C240 60 400 180 720 90 S1200 60 1440 130" opacity="0.35"/>
+        <path d="M0 90 C160 0 460 220 720 130 S1280 0 1440 90" opacity="0.25"/>
+        <path d="M0 140 C260 90 380 160 720 80 S1180 90 1440 140" opacity="0.2"/>
+      </svg>
+
+      <div class="container">
+        <!-- Project 2: image left, text right (class="reverse") -->
+        <div class="feature reverse">
+          <div class="feature-text">
+            <p class="label">Project 02</p>
+            <h2>Self-Balancing Work Bench</h2>
+            <p>
+              <!-- EDIT --> Two or three sentences about the actuation board
+              and your role on the team.
+            </p>
+            <ul class="tags"><li>Motor control</li><li>Schematics</li><li>Embedded</li></ul>
+            <div class="buttons">
+              <a href="projects/project-template.html" class="btn btn-primary">View Project</a>
+            </div>
+          </div>
+          <div class="feature-img">
+            <div class="placeholder">Project photo</div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="feature">
+          <div class="feature-text">
+            <p class="label">Project 03</p>
+            <h2>Tensile Testing</h2>
+            <p>
+              <!-- EDIT --> Two or three sentences about the materials you
+              tested and what you found.
+            </p>
+            <ul class="tags"><li>Materials</li><li>Data analysis</li></ul>
+            <div class="buttons">
+              <a href="projects/project-template.html" class="btn btn-primary">View Project</a>
+            </div>
+          </div>
+          <div class="feature-img">
+            <div class="placeholder">Project photo</div>
+          </div>
         </div>
       </div>
     </section>
@@ -48,67 +168,15 @@
     <!-- ===== ABOUT ===== -->
     <section id="about" class="section">
       <div class="container about">
-        <!-- EDIT: replace the placeholder with <img src="images/headshot.jpg" alt="Emma Cumiford"> -->
+        <!-- EDIT: replace with <img src="images/headshot.jpg" alt="Emma Cumiford" class="headshot"> -->
         <div class="headshot placeholder">Headshot</div>
         <div>
-          <h2>About me</h2>
+          <p class="label">About</p>
+          <h2>Who I am</h2>
           <p>
-            <!-- EDIT -->
-            Write a short paragraph here: your year and major, what kinds of
-            problems you like working on, and what you're looking for
-            (internships, research, etc.).
+            <!-- EDIT --> Your year and major, what problems you like working
+            on, and what you're looking for (internships, research, etc.).
           </p>
-          <p>
-            A second short paragraph can cover teams or clubs and what you do outside class.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== PROJECTS ===== -->
-    <section id="projects" class="section section-alt">
-      <div class="container">
-        <h2>Projects</h2>
-        <p class="section-intro">A few things I've designed, built, and tested.</p>
-
-        <div class="grid">
-          <!-- Copy one <article> block to add a project -->
-          <article class="card">
-            <!-- EDIT: replace with <img src="images/lunabotics.jpg" alt="..."> -->
-            <div class="card-img placeholder">Project photo</div>
-            <div class="card-body">
-              <h3>NASA Lunabotics</h3>
-              <p>One-sentence summary of the project and your role.</p>
-              <ul class="tags">
-                <li>CAD</li><li>Systems design</li><li>Technical writing</li>
-              </ul>
-              <a href="projects/lunabotics.html" class="card-link">Read more →</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-img placeholder">Project photo</div>
-            <div class="card-body">
-              <h3>Self-Balancing Work Bench</h3>
-              <p>One-sentence summary of the project and your role.</p>
-              <ul class="tags">
-                <li>Motor control</li><li>Schematics</li><li>Embedded</li>
-              </ul>
-              <a href="projects/project-template.html" class="card-link">Read more →</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-img placeholder">Project photo</div>
-            <div class="card-body">
-              <h3>Tensile Testing Study</h3>
-              <p>One-sentence summary of the project and your role.</p>
-              <ul class="tags">
-                <li>Materials testing</li><li>Data analysis</li>
-              </ul>
-              <a href="projects/project-template.html" class="card-link">Read more →</a>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -116,33 +184,26 @@
     <!-- ===== SKILLS ===== -->
     <section id="skills" class="section">
       <div class="container">
+        <p class="label">Toolkit</p>
         <h2>Skills</h2>
         <div class="skills">
           <!-- EDIT: list only tools you'd be comfortable being asked about -->
-          <div>
-            <h3>Design</h3>
-            <ul><li>SolidWorks</li><li>Fusion 360</li><li>KiCad</li></ul>
-          </div>
-          <div>
-            <h3>Programming</h3>
-            <ul><li>C / C++</li><li>Python</li><li>MATLAB</li></ul>
-          </div>
-          <div>
-            <h3>Hardware</h3>
-            <ul><li>Microcontrollers</li><li>Motor drivers</li><li>Soldering</li></ul>
-          </div>
+          <div><h3>Design</h3><ul><li>SolidWorks</li><li>Fusion 360</li><li>KiCad</li></ul></div>
+          <div><h3>Programming</h3><ul><li>C / C++</li><li>Python</li><li>MATLAB</li></ul></div>
+          <div><h3>Hardware</h3><ul><li>Microcontrollers</li><li>Motor drivers</li><li>Soldering</li></ul></div>
         </div>
       </div>
     </section>
 
     <!-- ===== CONTACT ===== -->
-    <section id="contact" class="section section-alt">
+    <section id="contact" class="section">
       <div class="container contact">
+        <p class="label">Contact</p>
         <h2>Get in touch</h2>
         <p>Open to internships and research opportunities.</p>
         <div class="buttons center">
           <!-- EDIT: your email and links -->
-          <a href="mailto:you@example.com" class="btn btn-primary">Email me</a>
+          <a href="mailto:you@example.com" class="btn btn-primary">Email Me</a>
           <a href="https://www.linkedin.com/in/your-profile" class="btn btn-outline" target="_blank">LinkedIn</a>
           <a href="https://github.com/your-username" class="btn btn-outline" target="_blank">GitHub</a>
         </div>
@@ -152,7 +213,11 @@
   </main>
 
   <footer class="footer">
-    <div class="container">© 2026 Emma Cumiford</div>
+    <div class="container footer-inner">
+      <span>© 2026 Emma Cumiford</span>
+      <span>Robotics Engineering · Arizona State University</span>
+      <a href="#top" class="logo">EMMA C.</a>
+    </div>
   </footer>
 
 </body>
