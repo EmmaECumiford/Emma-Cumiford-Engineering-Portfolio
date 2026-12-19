@@ -19,10 +19,12 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 
+html { background: var(--bg); }
+
 body {
   font-family: var(--font-body);
   color: var(--text);
-  background: var(--bg);
+  background: transparent;   /* lets the starfield show through */
   line-height: 1.65;
   overflow-x: hidden;
 }
@@ -104,17 +106,12 @@ p + p { margin-top: 1rem; }
   /* Layers, top to bottom:
      1. dark fade on the left so text stays readable
      2. your photo (add images/hero.jpg — a space, robot, or lab photo)
-     3. fallback "planet glow" + stars, shown if there's no photo */
+     3. fallback "planet glow", shown if there's no photo
+     (the stars come from script.js, behind everything) */
   background:
     linear-gradient(90deg, rgba(5,7,11,0.95) 0%, rgba(5,7,11,0.6) 45%, rgba(5,7,11,0.1) 100%),
     url("images/hero.jpg") center / cover no-repeat,
-    radial-gradient(circle at 78% 40%, #1d4f8f 0%, #0c2340 22%, transparent 42%),
-    radial-gradient(1px 1px at 20% 30%, #fff, transparent),
-    radial-gradient(1px 1px at 60% 15%, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 85% 75%, #fff, transparent),
-    radial-gradient(1px 1px at 40% 80%, #fff, transparent),
-    radial-gradient(1px 1px at 92% 20%, #fff, transparent),
-    var(--bg);
+    radial-gradient(circle at 78% 40%, rgba(29,79,143,0.9) 0%, rgba(12,35,64,0.6) 22%, transparent 42%);
 }
 .hero-content { max-width: 560px; }
 .hero h1 {
@@ -295,6 +292,56 @@ p + p { margin-top: 1rem; }
 .project-page figure { margin: 2rem 0; }
 .project-page figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem; }
 
+/* ===== Starfield (made by script.js) ===== */
+.starfield {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;            /* behind all page content */
+  pointer-events: none;
+}
+
+/* ===== Rocket scroll tracker (made by script.js) ===== */
+.scroll-tracker {
+  position: fixed;
+  right: 28px;
+  top: 15vh;
+  height: 70vh;           /* length of the line */
+  width: 1px;
+  background: rgba(74, 144, 226, 0.2);   /* unfilled part of the line */
+  z-index: 20;
+  pointer-events: none;
+}
+.track-fill {
+  width: 100%;
+  height: 0;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+}
+.rocket {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 26px;
+  transform: translate(-50%, -35%);
+  filter: drop-shadow(0 0 4px rgba(74, 144, 226, 0.8));
+}
+.rocket svg { width: 100%; height: auto; stroke: var(--text); }
+.rocket svg path:not(.flame) { fill: var(--bg); }   /* solid body hides the line behind it */
+.rocket .flame {
+  stroke: var(--accent-light);
+  transform-origin: 12px 6px;
+  animation: flicker 0.25s ease-in-out infinite alternate;
+}
+@keyframes flicker {
+  from { transform: scaleY(0.6); opacity: 0.6; }
+  to   { transform: scaleY(1.1); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rocket .flame { animation: none; }
+}
+
 /* ===== Phones ===== */
 @media (max-width: 760px) {
   .nav nav { gap: 1rem; }
@@ -306,4 +353,6 @@ p + p { margin-top: 1rem; }
   .about { text-align: center; }
   .headshot { margin: 0 auto; width: 170px; }
   .section { padding: 4rem 0; }
+  .scroll-tracker { right: 10px; }
+  .rocket { width: 18px; }
 }
