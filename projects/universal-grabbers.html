@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Universal Grabbers | Emma Cumiford</title>
+  <meta name="description" content="Robotics engineering portfolio of Emma Cumiford, Arizona State University.">
+  <!-- Free fonts from Google Fonts: Michroma (wide headings) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Photo grid for the movement examples (you can move this into style.css) */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 1.5rem 0 0.5rem; }
+    .gallery img { width: 100%; height: 260px; object-fit: cover; border-radius: 8px; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION (same on every page) ===== -->
+  <header class="nav page-nav">
+    <div class="container nav-inner">
+      <a href="../index.html" class="logo">EMMA C.</a>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../projects.html" class="active">Projects</a>
+        <a href="../internship.html">Internship</a>
+        <a href="../about.html">About</a>
+        <a href="../resume.pdf" class="nav-box" target="_blank">Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container project-page">
+    <a href="../projects.html" class="back-link">← All projects</a>
+
+    <h1>Universal Grabbers</h1>
+    <p class="project-meta">WAVE · Firewheel STEM Institute RoboSub Team · Mechanical Team</p>
+
+    <img src="../images/universialgrabber4.png" alt="CAD render of the octopus-inspired universal grabber" class="project-hero">
+
+    <h2>Overview</h2>
+    <p>Underwater robots need to pick up objects of different shapes and sizes, so a grabber that only fits one shape is limiting. I designed two universal grabbers for our autonomous underwater vehicle, taking inspiration from octopus tentacles, which can curl around almost anything.</p>
+
+    <h2>What I did</h2>
+    <ul>
+      <li>Designed two biomimetic universal grabbers based on octopus tentacles</li>
+      <li>Developed the tentacle geometry and the servo-driven cable actuation</li>
+      <li>Built and tested a working prototype</li>
+    </ul>
+
+    <h2>How it works</h2>
+    <p>Each arm is a chain of segments shaped with basic geometry so that, when pulled, it swirls and curls inward instead of just bending. Three micro servos pull on fishing line running through the arm, a cable-driven approach inspired by capstan robotics. As the servos reel the line in, the arm wraps around the object it's grabbing, and letting the line out releases it.</p>
+
+    <figure>
+      <img src="../images/universialgrabber5.png" alt="Side view CAD render of the grabber's tentacle segments" class="project-hero">
+      <figcaption>The tentacle geometry, which is shaped to curl around objects when the line is pulled.</figcaption>
+    </figure>
+
+    <h3>The prototype in motion</h3>
+    <div class="gallery">
+      <img src="../images/universialgrabber1.jpg" alt="Grabber prototype curling" loading="lazy">
+      <img src="../images/universialgrabbertwo.jpg" alt="Grabber prototype wrapping around an object" loading="lazy">
+      <img src="../images/Univerial%20grabber7.png" alt="Grabber prototype fully curled" loading="lazy">
+    </div>
+    <p class="figcaption">Examples of the prototype's curling movement.</p>
+
+    <h2>Results</h2>
+    <p>I built a working prototype that curled and grabbed as designed, but its grab success rate wasn't high enough yet for competition. When I left the club because of scheduling, the member who took over didn't feel confident continuing such a dynamic mechanical design, so the grabbers weren't used on the final vehicle.</p>
+    <p>If I picked it back up, I'd focus on improving the grab rate, likely by refining the segment geometry and how much line tension each servo applies.</p>
+
+    <h2>Tools</h2>
+    <ul class="tags"><li>Biomimetic design</li><li>Mechanical design</li><li>Cable actuation</li><li>Servos</li><li>Prototyping</li></ul>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Emma Cumiford</span>
+      <span>
+        <a href="mailto:Emma.Cumiford@gmail.com">Email</a> ·
+        <a href="https://www.linkedin.com/in/emmacumiford" target="_blank">LinkedIn</a>
+      </span>
+      <a href="../index.html" class="logo">EMMA C.</a>
+    </div>
+  </footer>
+
+  <!-- stars + rocket scroll tracker + project filters -->
+  <script src="../script.js"></script>
+</body>
+</html>
