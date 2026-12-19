@@ -33,26 +33,55 @@
     <h1>Lunabotics 2027</h1>
     <p class="project-meta">Next Level Devils · NASA Lunabotics Challenge 2026–2027 · Vice President &amp; Lunabotics Lead</p>
 
-    <!-- EDIT: replace with <img src="../images/lunabotics-2027.jpg" alt="..." class="project-hero"> -->
-    <div class="project-hero placeholder">Main project photo or render</div>
+    <img src="../images/Lunabotics%20procces1.png" alt="Lunabotics 2027 system hierarchy diagram" class="project-hero">
 
     <h2>Overview</h2>
-    <p>This season's autonomous lunar regolith excavator for NASA's Lunabotics Challenge. As Lunabotics lead, I'm guiding the team through the design review process for the 2026–2027 competition.</p>
+    <p>NASA's Lunabotics Challenge asks university teams to build a robot that can excavate, carry and deposit lunar regolith on its own. This season, our team is designing an autonomous excavator built around a rotating bucket drum that digs regolith, stores it, and reverses to dump it and build a berm.</p>
+    <p>Our main design priority is cutting unnecessary operations and failure points. Every dig, travel and dump cycle depends on many systems working together, so moving more regolith in fewer cycles makes the robot both more efficient and more reliable.</p>
 
     <h2>What I did</h2>
     <ul>
-      <li>Writing the Preliminary Design Review (PDR) for the 2026–2027 competition</li>
-      <li><!-- EDIT --> Your design work this season</li>
-      <li>Leading and coordinating the team across subsystems</li>
+      <li>Leading the Lunabotics team as Vice President of Next Level Devils, coordinating the mechanical, electrical, electronics and software subteams</li>
+      <li>Contributing to the Preliminary Design Review (PDR) and the Project Management Plan (PMP)</li>
+      <!-- EDIT: add your own design work this season -->
+      <li>Your design work this season</li>
     </ul>
 
-    <h2>Process</h2>
-    <p><!-- EDIT --> What's new this year compared to last season's robot, and the main design decisions.</p>
+    <h2>The robot</h2>
+    <ul>
+      <li><strong>Chassis:</strong> 6061-T6 aluminum rectangular tubing, 0.54 m × 1.06 m, protecting the electronics from dust and debris</li>
+      <li><strong>Excavation:</strong> a rotating bucket drum positioned by a linear actuator, with a weight sensor that estimates how much regolith is collected</li>
+      <li><strong>Drive:</strong> 36 V brushless DC motors, with Hall effect sensors tracking motor rotation</li>
+      <li><strong>Computing:</strong> an ESP32 runs the motors and sensors, and a Jetson Nano handles mapping and heavier sensor processing</li>
+      <li><strong>Autonomy:</strong> lidar-based perception, localization, mapping and path planning, with a mission manager that sequences excavate, travel and deposit tasks</li>
+    </ul>
 
     <figure>
-      <div class="project-hero placeholder">CAD, schematic, or test photo</div>
-      <figcaption>Caption explaining what this image shows.</figcaption>
+      <img src="../images/lunabotics%20proccess2.png" alt="Lunabotics 2027 function and subsystem breakdown" class="project-hero">
+      <!-- EDIT: adjust the caption if this diagram shows something different -->
+      <figcaption>How the robot's functions break down across subsystems.</figcaption>
     </figure>
+
+    <h2>Performance targets</h2>
+    <p>We set technical performance measures to track the design against all season:</p>
+    <ul>
+      <li>Cycle time under <strong>5 minutes</strong></li>
+      <li>Up to <strong>25 kg</strong> of regolith per cycle</li>
+      <li>Robot mass of <strong>60 kg</strong></li>
+      <li>Autonomy accuracy of <strong>90–95%</strong> without manual override</li>
+      <li>Faults flagged within <strong>2 to 5 seconds</strong>, and recovered within <strong>2 to 10 seconds</strong></li>
+      <!-- EDIT: the PMP says energy under 30 Wh in the text and 35 Wh in the table. Add the right one here. -->
+    </ul>
+
+    <h2>Project plan</h2>
+    <p>The season runs from our first meeting on August 26, 2026, through March 31, in seven phases: system development, preliminary design, critical design, manufacturing and assembly, critical testing, project validation, and sunset. The robot materials budget is about $3,700, and the full project, including travel to competition, is about $13,300.</p>
+    <p>One lesson from last year shaped the plan: we handled deadlines better, but weak communication between subteams caused uneven slowdowns. This year we're treating soft deadlines as hard ones and building in more advisor reviews.</p>
+
+    <h2>Documents</h2>
+    <ul>
+      <li><a href="../docs/lunabotics-pdr.pdf" target="_blank" rel="noopener">Preliminary Design Review (PDF)</a></li>
+      <li><a href="../docs/lunabotics-pmp.pdf" target="_blank" rel="noopener">Project Management Plan (PDF)</a></li>
+    </ul>
 
     <h2>Progress</h2>
     <!-- EDIT: update the % as you go (both numbers) -->
@@ -64,15 +93,26 @@
     <h2>Build log</h2>
     <!-- Add the newest update at the TOP: copy one <li> block -->
     <ul class="timeline">
+      <!-- EDIT: put the real month here, and move this entry if it happened before the PDR -->
+      <li>
+        <p class="when">Fall 2026</p>
+        <h3>Accepted to compete</h3>
+        <p>Our team was accepted by NASA to compete in the 2026–2027 Lunabotics Challenge.</p>
+      </li>
       <li>
         <p class="when">Dec 2026</p>
         <h3>Preliminary Design Review</h3>
-        <p><!-- EDIT --> Where the PDR stands.</p>
+        <p>Defined the system hierarchy, assigned every function to a discipline, and set the first specifications for the chassis, wiring, drive motors and communications.</p>
       </li>
       <li>
-        <p class="when">Fall 2026</p>
+        <p class="when">Sep 2026</p>
+        <h3>Project Management Plan</h3>
+        <p>Finalized the Gantt chart, budget and technical performance targets for the season.</p>
+      </li>
+      <li>
+        <p class="when">Aug 2026</p>
         <h3>Season kickoff</h3>
-        <p><!-- EDIT --> Team formed, competition guidebook released, early concepts.</p>
+        <p>First team meeting on August 26, starting system development, brainstorming and trade research.</p>
       </li>
     </ul>
 
@@ -80,7 +120,7 @@
     <p>Still in progress. Results will go here after design reviews and competition.</p>
 
     <h2>Tools</h2>
-    <ul class="tags"><li>CAD</li><li>Systems engineering</li><li>Technical writing</li><li>Team leadership</li></ul>
+    <ul class="tags"><li>Systems engineering</li><li>Autonomy</li><li>Technical writing</li><li>Team leadership</li></ul>
   </main>
 
   <footer class="footer">
