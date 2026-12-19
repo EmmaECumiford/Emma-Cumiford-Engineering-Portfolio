@@ -567,3 +567,16 @@ p + p { margin-top: 1rem; }
 }
 .project-page .progress { max-width: 360px; margin-bottom: 2rem; padding-top: 0; }
 .project-page .timeline { margin-top: 1rem; }
+
+/* Photos inside figures: keep their real shape, never stretch */
+.project-page figure img {
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  max-height: 600px;
+}
+
+/* Top photo on each project page: fill the frame without stretching */
+.project-page > img.project-hero {
+  object-fit: cover;
+}
