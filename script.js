@@ -18,6 +18,12 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 const canvas = document.createElement("canvas");
 canvas.className = "starfield";
 canvas.setAttribute("aria-hidden", "true");
+// Pin the canvas behind everything (also set in style.css under .starfield).
+// Set here too so the layout can never get pushed down by the canvas.
+Object.assign(canvas.style, {
+  position: "fixed", inset: "0", width: "100%", height: "100%",
+  zIndex: "-2", pointerEvents: "none",
+});
 document.body.prepend(canvas);
 const ctx = canvas.getContext("2d");
 
