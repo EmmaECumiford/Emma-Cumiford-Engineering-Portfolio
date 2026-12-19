@@ -33,31 +33,53 @@
     <h1>Lunar EVA Regolith Tool</h1>
     <p class="project-meta">Next Level Devils · NASA Micro-G NExT · Accepted Participant, May 2025</p>
 
-    <!-- EDIT: replace with <img src="../images/micro-g-next.jpg" alt="..." class="project-hero"> -->
-    <div class="project-hero placeholder">Main project photo or render</div>
+    <img src="../images/CUPLEAstronaut.png" alt="CUPLE being tested underwater at NASA's Neutral Buoyancy Laboratory" class="project-hero">
 
     <h2>Overview</h2>
-    <p>NASA's Micro-G NExT challenge has student teams design tools for astronauts to use on spacewalks. Our team developed a lunar EVA tool for collecting regolith, and it was accepted for testing.</p>
+    <p>NASA's Micro-G NExT challenge has student teams design tools for astronauts to use on spacewalks. Our challenge was lunar contact sampling: NASA needed a tool that collects a 1 to 5 mm sample of lunar regolith while keeping the grains in their original orientation, so geologists can study the layers as they were on the Moon.</p>
+    <p>Our answer was CUPLE, the Contained Universal Packing Lunar Excavator. The simplest way to describe it is a telescope, a shovel and a camera shutter combined. It's fully manual, and it was accepted for testing at the Neutral Buoyancy Laboratory at NASA's Johnson Space Center.</p>
 
     <h2>What I did</h2>
+    <p>I was on the manufacturing team, and I primarily worked on:</p>
     <ul>
-      <li>Chosen to test our lunar EVA regolith-collection tool at the Neutral Buoyancy Laboratory at NASA's Johnson Space Center</li>
-      <li><!-- EDIT --> Your part of the tool's design or build</li>
+      <li><strong>Telescoping shaft:</strong> the nested inner and outer shafts that let the tool collapse for storage and extend for use</li>
+      <li><strong>Iris door:</strong> the shutter-style mechanism that opens to take the sample and closes to seal it in</li>
+      <li><strong>Manufacturing and prototyping:</strong> building and testing the prototypes that led to the final aluminum tool</li>
     </ul>
 
-    <h2>Process</h2>
-    <p><!-- EDIT --> How the tool works and how you designed it for a gloved astronaut in microgravity.</p>
+    <h2>How it works</h2>
+    <p>An astronaut extends the shaft, locks it with pins, and presses the cup into the regolith. Turning a handle on the inner shaft rotates the iris door closed, sealing the sample inside the cup without disturbing the grains.</p>
 
     <figure>
-      <div class="project-hero placeholder">CAD, schematic, or test photo</div>
-      <figcaption>Caption explaining what this image shows.</figcaption>
+      <img src="../images/CUPLE%20Deployed.png" alt="CUPLE in its deployed configuration" class="project-hero">
+      <figcaption>CUPLE deployed. The telescoping shaft extends from 16 in stowed to 36 in for use.</figcaption>
     </figure>
 
+    <h3>Telescoping shaft</h3>
+    <p>The shaft is a set of nested inner and outer tubes. The outer shaft is fixed to the cup, which stays still against the ground. The inner shaft connects to the iris door, so turning its handle opens and closes the door. Guide rails keep the segments aligned so they slide straight without twisting, brackets limit the extension, and locking pins hold the shaft at full height during sampling.</p>
+
+    <h3>Iris door</h3>
+    <p>The iris door works like a camera shutter. Ten leaves sit between a fixed cover and a rotating spinner, with pins on each leaf riding in guide tracks on both parts. When the spinner turns, the leaves slide and rotate together to close over the 5 in opening. The main parts are aluminum 6061, and the leaves are Delrin to cut down on metal-on-metal friction.</p>
+
+    <figure>
+      <img src="../images/CUPLEMidplanesection.png" alt="Mid-plane section cut of the CUPLE iris door assembly" class="project-hero">
+      <figcaption>Mid-plane section of the iris door assembly, showing the cup, spinner, leaves and cover.</figcaption>
+    </figure>
+
+    <h3>Key numbers</h3>
+    <ul>
+      <li>Collects a <strong>4 mm</strong> sample with EVA gloves on (requirement: 1 to 5 mm)</li>
+      <li>Weighs <strong>4.91 lb</strong> (limit: 10 lb)</li>
+      <li>Stows to <strong>8 × 8 × 16 in</strong> (limit: 8 × 8 × 36 in)</li>
+      <li>Locking pins have a factor of safety of <strong>2.4</strong> (requirement: 2.0)</li>
+    </ul>
+
     <h2>Results</h2>
-    <p><!-- EDIT --> How testing at the Neutral Buoyancy Laboratory went and what you learned.</p>
+    <p>CUPLE performed well at the Neutral Buoyancy Laboratory. The tool worked as designed underwater, collecting and holding the sample.</p>
+    <p>The biggest lesson was about tolerances. Fits that worked on land needed to be adjusted for underwater use, and earlier testing had already shown that the shaft pins were too tight to extend easily with gloves on. A future version would loosen those fits and design the tolerances for the underwater environment from the start.</p>
 
     <h2>Tools</h2>
-    <ul class="tags"><li>CAD</li><li>Prototyping</li><li>Testing</li></ul>
+    <ul class="tags"><li>CAD</li><li>Mechanism design</li><li>Manufacturing</li><li>Prototyping</li><li>Testing</li></ul>
   </main>
 
   <footer class="footer">
