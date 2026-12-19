@@ -122,3 +122,24 @@ function updateTracker() {
 updateTracker();
 window.addEventListener("scroll", updateTracker, { passive: true });
 window.addEventListener("resize", updateTracker);
+
+
+/* ===========================================
+   3. PROJECT FILTER BUTTONS (only runs on the Projects page)
+   Each card has data-category="...". Clicking a button hides the
+   cards that don't match.
+   =========================================== */
+
+const filterButtons = document.querySelectorAll(".filter-btn");
+const projectCards = document.querySelectorAll(".project-card");
+
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const filter = button.dataset.filter;
+    filterButtons.forEach((b) => b.classList.toggle("active", b === button));
+    projectCards.forEach((card) => {
+      const categories = card.dataset.category.split(" ");
+      card.classList.toggle("hidden", filter !== "all" && !categories.includes(filter));
+    });
+  });
+});

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Emma Cumiford</title>
+  <meta name="description" content="Robotics engineering portfolio of Emma Cumiford, Arizona State University.">
+  <!-- Free fonts from Google Fonts: Michroma (wide headings) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== NAVIGATION (same on every page) ===== -->
+  <header class="nav page-nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">EMMA C.</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="projects.html" class="active">Projects</a>
+        <a href="internship.html">Internship</a>
+        <a href="about.html">About</a>
+        <a href="resume.pdf" class="nav-box" target="_blank">Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <p class="label">Portfolio</p>
+        <h1>Projects</h1>
+        <p>Hardware for space, the ocean, and the lab. Pick a filter to narrow it down, or open any project for the full story.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 1rem;">
+      <div class="container">
+        <!-- Filter buttons: data-filter must match a card's data-category -->
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="nld">Next Level Devils</button>
+          <button class="filter-btn" data-filter="wave">WAVE</button>
+          <button class="filter-btn" data-filter="lspace">L'Space</button>
+          <button class="filter-btn" data-filter="class">Class</button>
+          <button class="filter-btn" data-filter="internship">Internship</button>
+        </div>
+
+        <!-- To add a project: copy one <a class="project-card"> block -->
+        <div class="project-grid">
+          <a href="projects/lunabotics.html" class="project-card" data-category="nld">
+            <!-- EDIT: replace with <img src="images/....jpg" alt="..." class="card-img"> -->
+            <div class="card-img placeholder">Project photo</div>
+            <div class="card-body">
+              <p class="org">Next Level Devils · NASA Lunabotics</p>
+              <h3>Lunar Regolith Sampler</h3>
+              <p>Regolith sampler for an autonomous lunar excavator, with an iris door that holds 4 mm regolith and keeps grain orientation.</p>
+              <ul class="tags"><li>CAD</li><li>Mechanisms</li></ul>
+              <span class="arrow">View details →</span>
+            </div>
+          </a>
+
+          <a href="projects/micro-g-next.html" class="project-card" data-category="nld">
+            <!-- EDIT: replace with <img src="images/....jpg" alt="..." class="card-img"> -->
+            <div class="card-img placeholder">Project photo</div>
+            <div class="card-body">
+              <p class="org">Next Level Devils · NASA Micro-G NExT</p>
+              <h3>Lunar EVA Regolith Tool</h3>
+              <p>Tool for collecting lunar regolith during spacewalks, tested at NASA's Neutral Buoyancy Laboratory.</p>
+              <ul class="tags"><li>Design</li><li>Testing</li></ul>
+              <span class="arrow">View details →</span>
+            </div>
+          </a>
+
+          <a href="projects/wave-auv.html" class="project-card" data-category="wave">
+            <!-- EDIT: replace with <img src="images/....jpg" alt="..." class="card-img"> -->
+            <div class="card-img placeholder">Project photo</div>
+            <div class="card-body">
+              <p class="org">WAVE · RoboSub</p>
+              <h3>AUV Thruster Hull</h3>
+              <p>Thruster hull for a 6-degree-of-freedom autonomous underwater vehicle, 13% more space-efficient.</p>
+              <ul class="tags"><li>3D modeling</li><li>AUV</li></ul>
+              <span class="arrow">View details →</span>
+            </div>
+          </a>
+
+          <a href="projects/wave-auv.html#grabbers" class="project-card" data-category="wave">
+            <!-- EDIT: replace with <img src="images/....jpg" alt="..." class="card-img"> -->
+            <div class="card-img placeholder">Project photo</div>
+            <div class="card-body">
+              <p class="org">WAVE · RoboSub</p>
+              <h3>Universal Grabbers</h3>
+              <p>Mechanical design of two universal grabbers actuated by servo motors.</p>
+              <ul class="tags"><li>Mechanical design</li><li>Servos</li></ul>
+              <span class="arrow">View details →</span>
+            </div>
+          </a>
+
+          <a href="projects/npwee.html" class="project-card" data-category="lspace">
+            <!-- EDIT: replace with <img src="images/....jpg" alt="..." class="card-img"> -->
+            <div class="card-img placeholder">Project photo</div>
+            <div class="card-body">
+              <p class="org">L'Space · NPWEE</p>
+              <h3>NASA Mission Proposal</h3>
+              <p>Mission concept and technical proposal with a robotics and autonomy team, for problems tied to Artemis and Gateway.</p>
+              <ul class="tags"><li>Proposal writing</li><li>Mission design</li></ul>
+              <span class="arrow">View details →</span>
+            </div>
+          </a>
+
+          <a href="projects/motor-control-pcb.html" class="project-card" data-category="class">
+            <!-- EDIT: replace with <img src="images/....jpg" alt="..." class="card-img"> -->
+            <div class="card-img placeholder">Project photo</div>
+            <div class="card-body">
+              <p class="org">Class · EGR 304</p>
+              <h3>Motor Control PCB</h3>
+              <p>H-bridge actuation board for a self-balancing work bench, designed in KiCad and run from a PIC18 microcontroller.</p>
+              <ul class="tags"><li>KiCad</li><li>PCB</li><li>Embedded C</li></ul>
+              <span class="arrow">View details →</span>
+            </div>
+          </a>
+
+          <a href="internship.html" class="project-card" data-category="internship">
+            <!-- EDIT: replace with <img src="images/....jpg" alt="..." class="card-img"> -->
+            <div class="card-img placeholder">Project photo</div>
+            <div class="card-body">
+              <p class="org">Internship</p>
+              <h3>Dispensing System</h3>
+              <p>My main internship project, plus OpenFOAM fluid testing and circuit work.</p>
+              <ul class="tags"><li>OpenFOAM</li><li>Circuits</li></ul>
+              <span class="arrow">View details →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Emma Cumiford</span>
+      <span>
+        <a href="mailto:Emma.Cumiford@gmail.com">Email</a> ·
+        <a href="https://www.linkedin.com/in/emmacumiford" target="_blank">LinkedIn</a>
+      </span>
+      <a href="index.html" class="logo">EMMA C.</a>
+    </div>
+  </footer>
+
+  <!-- stars + rocket scroll tracker + project filters -->
+  <script src="script.js"></script>
+</body>
+</html>

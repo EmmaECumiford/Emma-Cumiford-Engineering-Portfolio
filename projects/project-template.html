@@ -3,34 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- EDIT: project name -->
   <title>Project Name | Emma Cumiford</title>
+  <meta name="description" content="Robotics engineering portfolio of Emma Cumiford, Arizona State University.">
+  <!-- Free fonts from Google Fonts: Michroma (wide headings) + Inter (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <!-- "../" goes up one folder, since this page is inside projects/ -->
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 
+  <!-- ===== NAVIGATION (same on every page) ===== -->
   <header class="nav page-nav">
     <div class="container nav-inner">
       <a href="../index.html" class="logo">EMMA C.</a>
       <nav>
-        <a href="../index.html#about">About</a>
-        <a href="../index.html#projects">Projects</a>
-        <a href="../index.html#contact">Contact</a>
+        <a href="../index.html">Home</a>
+        <a href="../projects.html" class="active">Projects</a>
+        <a href="../internship.html">Internship</a>
+        <a href="../about.html">About</a>
+        <a href="../resume.pdf" class="nav-box" target="_blank">Resume</a>
       </nav>
     </div>
   </header>
 
   <main class="container project-page">
-    <a href="../index.html#projects" class="back-link">← All projects</a>
+    <a href="../projects.html" class="back-link">← All projects</a>
 
     <h1>Project Name</h1>
-    <p class="project-meta">Team of 4 · Fall 2026 · My role: Electrical lead</p>
+    <p class="project-meta">Team of 4 · Fall 2026 · My role: ...</p>
 
-    <!-- EDIT: replace with <img src="../images/project-main.jpg" alt="..." class="project-hero"> -->
+    <!-- EDIT: replace with <img src="../images/project-template.jpg" alt="..." class="project-hero"> -->
     <div class="project-hero placeholder">Main project photo or render</div>
 
     <h2>Overview</h2>
@@ -47,7 +50,7 @@
     <p>Key design decisions, trade-offs, and problems you hit along the way.</p>
 
     <figure>
-      <div class="project-hero placeholder">Schematic, CAD, or test photo</div>
+      <div class="project-hero placeholder">CAD, schematic, or test photo</div>
       <figcaption>Caption explaining what this image shows.</figcaption>
     </figure>
 
@@ -55,16 +58,21 @@
     <p>What worked, with numbers if you have them, and what you'd do differently.</p>
 
     <h2>Tools</h2>
-    <ul class="tags">
-      <li>Tool 1</li><li>Tool 2</li><li>Tool 3</li>
-    </ul>
+    <ul class="tags"><li>Tool 1</li><li>Tool 2</li><li>Tool 3</li></ul>
   </main>
 
   <footer class="footer">
-    <div class="container">© 2026 Emma Cumiford</div>
+    <div class="container footer-inner">
+      <span>© 2026 Emma Cumiford</span>
+      <span>
+        <a href="mailto:Emma.Cumiford@gmail.com">Email</a> ·
+        <a href="https://www.linkedin.com/in/emmacumiford" target="_blank">LinkedIn</a>
+      </span>
+      <a href="../index.html" class="logo">EMMA C.</a>
+    </div>
   </footer>
 
-  <!-- stars + rocket scroll tracker -->
+  <!-- stars + rocket scroll tracker + project filters -->
   <script src="../script.js"></script>
 </body>
 </html>

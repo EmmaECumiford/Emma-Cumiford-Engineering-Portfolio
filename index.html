@@ -13,14 +13,15 @@
 </head>
 <body>
 
-  <!-- ===== NAVIGATION ===== -->
+  <!-- ===== NAVIGATION (same on every page) ===== -->
   <header class="nav">
     <div class="container nav-inner">
-      <a href="#top" class="logo">EMMA C.</a>
+      <a href="index.html" class="logo">EMMA C.</a>
       <nav>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
+        <a href="index.html" class="active">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="internship.html">Internship</a>
+        <a href="about.html">About</a>
         <a href="resume.pdf" class="nav-box" target="_blank">Resume</a>
       </nav>
     </div>
@@ -37,12 +38,12 @@
           <h1>Emma<br>Cumiford</h1>
           <p>
             <!-- EDIT -->
-            I design and build robotic systems, from mechanisms and motor
-            control to embedded software. Currently working on NASA Lunabotics
-            and a self-balancing work bench.
+            Robotics engineering student building hardware for space and
+            autonomous systems, from lunar regolith tools to underwater robots.
+            Seeking internships in robotics systems and GNC engineering.
           </p>
           <div class="buttons">
-            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="projects.html" class="btn btn-primary">View Projects</a>
             <a href="#contact" class="btn btn-outline">Contact</a>
           </div>
         </div>
@@ -52,29 +53,6 @@
     <!-- ===== STAT CARDS ===== -->
     <section class="stats">
       <div class="container stats-grid">
-        <!-- EDIT: three quick facts about you -->
-        <div class="stat">
-          <!-- gear icon -->
-          <svg viewBox="0 0 48 48" fill="none" stroke-width="1.5">
-            <circle cx="24" cy="24" r="7"/>
-            <path d="M24 4v6M24 38v6M4 24h6M38 24h6M9.9 9.9l4.2 4.2M33.9 33.9l4.2 4.2M9.9 38.1l4.2-4.2M33.9 14.1l4.2-4.2"/>
-            <circle cx="24" cy="24" r="14"/>
-          </svg>
-          <h3>Focus</h3>
-          <p class="stat-value">Robotics</p>
-          <p>Mechanisms &amp; control</p>
-        </div>
-        <div class="stat">
-          <!-- chip icon -->
-          <svg viewBox="0 0 48 48" fill="none" stroke-width="1.5">
-            <rect x="13" y="13" width="22" height="22" rx="2"/>
-            <rect x="19" y="19" width="10" height="10"/>
-            <path d="M18 6v7M24 6v7M30 6v7M18 35v7M24 35v7M30 35v7M6 18h7M6 24h7M6 30h7M35 18h7M35 24h7M35 30h7"/>
-          </svg>
-          <h3>Hardware</h3>
-          <p class="stat-value">Embedded</p>
-          <p>Motor control boards</p>
-        </div>
         <div class="stat">
           <!-- rocket icon -->
           <svg viewBox="0 0 48 48" fill="none" stroke-width="1.5">
@@ -82,39 +60,78 @@
             <circle cx="24" cy="18" r="3.5"/>
             <path d="M16 28l-6 6 7 1M32 28l6 6-7 1M20 36l4 8 4-8"/>
           </svg>
-          <h3>NASA</h3>
-          <p class="stat-value">Lunabotics</p>
-          <p>2026–2027 Challenge</p>
+          <h3>NASA Programs</h3>
+          <p class="stat-value">3</p>
+          <p>Lunabotics · Micro-G NExT · L'Space</p>
+        </div>
+        <div class="stat">
+          <!-- people icon -->
+          <svg viewBox="0 0 48 48" fill="none" stroke-width="1.5">
+            <circle cx="24" cy="15" r="6"/>
+            <path d="M12 40c0-7 5-12 12-12s12 5 12 12"/>
+            <circle cx="10" cy="19" r="4"/><circle cx="38" cy="19" r="4"/>
+            <path d="M3 36c0-4 3-8 7-8M45 36c0-4-3-8-7-8"/>
+          </svg>
+          <h3>Team Led</h3>
+          <p class="stat-value">30+</p>
+          <p>Vice President, Next Level Devils</p>
+        </div>
+        <div class="stat">
+          <!-- gear icon -->
+          <svg viewBox="0 0 48 48" fill="none" stroke-width="1.5">
+            <circle cx="24" cy="24" r="7"/>
+            <path d="M24 4v6M24 38v6M4 24h6M38 24h6M9.9 9.9l4.2 4.2M33.9 33.9l4.2 4.2M9.9 38.1l4.2-4.2M33.9 14.1l4.2-4.2"/>
+            <circle cx="24" cy="24" r="14"/>
+          </svg>
+          <h3>B.S.E. Robotics</h3>
+          <p class="stat-value">2028</p>
+          <p>Arizona State University</p>
         </div>
       </div>
     </section>
 
-    <!-- ===== FEATURED PROJECTS ===== -->
-    <section id="projects" class="section">
+    <!-- ===== TOP 3 PROJECTS ===== -->
+    <!-- Keep this to your 3 strongest. Everything else lives on projects.html -->
+    <section id="featured" class="section">
+      <div class="container">
+        <p class="label">Featured Work</p>
+        <h2>Top Projects</h2>
+      </div>
       <div class="container">
 
-        <!-- Project 1: text left, image right -->
         <div class="feature">
           <div class="feature-text">
-            <p class="label">Project 01</p>
+            <p class="label">Next Level Devils</p>
             <h2>Lunabotics</h2>
-            <p>
-              <!-- EDIT --> Two or three sentences: what the robot does, what
-              you were responsible for, and a result.
-            </p>
-            <ul class="tags"><li>CAD</li><li>Systems design</li><li>PDR</li></ul>
+            <p>Leading a team of 30+ building an autonomous lunar regolith excavator for NASA's Lunabotics Challenge. I developed the regolith sampler, designing the iris door that holds 4&nbsp;mm regolith while keeping grain orientation intact.</p>
+            <ul class="tags"><li>CAD</li><li>Mechanism design</li><li>Team leadership</li></ul>
             <div class="buttons">
               <a href="projects/lunabotics.html" class="btn btn-primary">View Project</a>
             </div>
           </div>
           <div class="feature-img">
-            <!-- EDIT: replace with <img src="images/lunabotics.jpg" alt="Lunabotics robot"> -->
+            <!-- EDIT: replace with <img src="images/....jpg" alt="..."> -->
+            <div class="placeholder">Project photo</div>
+          </div>
+        </div>
+
+        <div class="feature reverse">
+          <div class="feature-text">
+            <p class="label">Internship</p>
+            <h2>Dispensing System</h2>
+            <p><!-- EDIT --> Two sentences on the dispensing system you designed during your internship: what it dispenses, your role, and the result.</p>
+            <ul class="tags"><li>OpenFOAM</li><li>Circuits</li><li>Design</li></ul>
+            <div class="buttons">
+              <a href="internship.html" class="btn btn-primary">View Internship</a>
+            </div>
+          </div>
+          <div class="feature-img">
+            <!-- EDIT: replace with <img src="images/....jpg" alt="..."> -->
             <div class="placeholder">Project photo</div>
           </div>
         </div>
       </div>
 
-      <!-- glowing wave divider -->
       <svg class="wave" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 110 C200 10 400 210 720 110 S1240 10 1440 110" opacity="0.9"/>
         <path d="M0 120 C220 30 420 200 720 100 S1220 30 1440 120" opacity="0.6"/>
@@ -123,60 +140,50 @@
         <path d="M0 90 C160 0 460 220 720 130 S1280 0 1440 90" opacity="0.25"/>
         <path d="M0 140 C260 90 380 160 720 80 S1180 90 1440 140" opacity="0.2"/>
       </svg>
-
       <div class="container">
-        <!-- Project 2: image left, text right (class="reverse") -->
-        <div class="feature reverse">
+
+        <div class="feature">
           <div class="feature-text">
-            <p class="label">Project 02</p>
-            <h2>Self-Balancing Work Bench</h2>
-            <p>
-              <!-- EDIT --> Two or three sentences about the actuation board
-              and your role on the team.
-            </p>
-            <ul class="tags"><li>Motor control</li><li>Schematics</li><li>Embedded</li></ul>
+            <p class="label">WAVE · RoboSub</p>
+            <h2>Thruster Hull</h2>
+            <p>Modeled the thruster hull for a 6-degree-of-freedom autonomous underwater vehicle with Firewheel STEM Institute's internationally top-ranked RoboSub team, making it 13% more space-efficient.</p>
+            <ul class="tags"><li>3D modeling</li><li>AUV</li><li>Robotics</li></ul>
             <div class="buttons">
-              <a href="projects/project-template.html" class="btn btn-primary">View Project</a>
+              <a href="projects/wave-auv.html" class="btn btn-primary">View Project</a>
             </div>
           </div>
           <div class="feature-img">
+            <!-- EDIT: replace with <img src="images/....jpg" alt="..."> -->
             <div class="placeholder">Project photo</div>
           </div>
         </div>
-
-        <!-- Project 3 -->
-        <div class="feature">
-          <div class="feature-text">
-            <p class="label">Project 03</p>
-            <h2>Tensile Testing</h2>
-            <p>
-              <!-- EDIT --> Two or three sentences about the materials you
-              tested and what you found.
-            </p>
-            <ul class="tags"><li>Materials</li><li>Data analysis</li></ul>
-            <div class="buttons">
-              <a href="projects/project-template.html" class="btn btn-primary">View Project</a>
-            </div>
-          </div>
-          <div class="feature-img">
-            <div class="placeholder">Project photo</div>
-          </div>
+        <div class="buttons center">
+          <a href="projects.html" class="btn btn-outline">See all projects →</a>
         </div>
       </div>
     </section>
 
-    <!-- ===== ABOUT ===== -->
-    <section id="about" class="section">
-      <div class="container about">
-        <!-- EDIT: replace with <img src="images/headshot.jpg" alt="Emma Cumiford" class="headshot"> -->
-        <div class="headshot placeholder">Headshot</div>
-        <div>
-          <p class="label">About</p>
-          <h2>Who I am</h2>
-          <p>
-            <!-- EDIT --> Your year and major, what problems you like working
-            on, and what you're looking for (internships, research, etc.).
-          </p>
+    <!-- ===== EXPLORE THE OTHER PAGES ===== -->
+    <section class="section">
+      <div class="container">
+        <p class="label">Explore</p>
+        <h2>More about me</h2>
+        <div class="explore-grid">
+          <a href="projects.html" class="explore-card">
+            <h3>All Projects</h3>
+            <p>Club, class, and research projects, with the details behind each one.</p>
+            <span class="arrow">Browse projects →</span>
+          </a>
+          <a href="internship.html" class="explore-card">
+            <h3>Internship</h3>
+            <p>The dispensing system, fluid simulations in OpenFOAM, and circuit work.</p>
+            <span class="arrow">See my internship →</span>
+          </a>
+          <a href="about.html" class="explore-card">
+            <h3>About Me</h3>
+            <p>Leadership, certifications, and what I do outside engineering.</p>
+            <span class="arrow">Get to know me →</span>
+          </a>
         </div>
       </div>
     </section>
@@ -187,10 +194,10 @@
         <p class="label">Toolkit</p>
         <h2>Skills</h2>
         <div class="skills">
-          <!-- EDIT: list only tools you'd be comfortable being asked about -->
-          <div><h3>Design</h3><ul><li>SolidWorks</li><li>Fusion 360</li><li>KiCad</li></ul></div>
-          <div><h3>Programming</h3><ul><li>C / C++</li><li>Python</li><li>MATLAB</li></ul></div>
-          <div><h3>Hardware</h3><ul><li>Microcontrollers</li><li>Motor drivers</li><li>Soldering</li></ul></div>
+          <div><h3>Design &amp; Modeling</h3><ul><li>SOLIDWORKS</li><li>NX Siemens</li><li>Onshape</li><li>AutoCAD</li><li>KiCad</li></ul></div>
+          <div><h3>Fabrication</h3><ul><li>CNC machining</li><li>3D printing</li><li>Laser cutting</li><li>Rapid prototyping</li></ul></div>
+          <div><h3>Programming</h3><ul><li>C</li><li>Python</li><li>Java</li><li>C#</li></ul></div>
+          <div><h3>Analysis</h3><ul><li>OpenFOAM (CFD)</li><li>Circuit design</li><li>Technical proposal writing</li></ul></div>
         </div>
       </div>
     </section>
@@ -200,12 +207,11 @@
       <div class="container contact">
         <p class="label">Contact</p>
         <h2>Get in touch</h2>
-        <p>Open to internships and research opportunities.</p>
+        <p>Open to internships in robotics systems and GNC engineering.</p>
         <div class="buttons center">
-          <!-- EDIT: your email and links -->
-          <a href="mailto:you@example.com" class="btn btn-primary">Email Me</a>
-          <a href="https://www.linkedin.com/in/your-profile" class="btn btn-outline" target="_blank">LinkedIn</a>
-          <a href="https://github.com/your-username" class="btn btn-outline" target="_blank">GitHub</a>
+          <a href="mailto:Emma.Cumiford@gmail.com" class="btn btn-primary">Email Me</a>
+          <a href="https://www.linkedin.com/in/emmacumiford" class="btn btn-outline" target="_blank">LinkedIn</a>
+          <a href="resume.pdf" class="btn btn-outline" target="_blank">Resume</a>
         </div>
       </div>
     </section>
@@ -215,12 +221,15 @@
   <footer class="footer">
     <div class="container footer-inner">
       <span>© 2026 Emma Cumiford</span>
-      <span>Robotics Engineering · Arizona State University</span>
-      <a href="#top" class="logo">EMMA C.</a>
+      <span>
+        <a href="mailto:Emma.Cumiford@gmail.com">Email</a> ·
+        <a href="https://www.linkedin.com/in/emmacumiford" target="_blank">LinkedIn</a>
+      </span>
+      <a href="index.html" class="logo">EMMA C.</a>
     </div>
   </footer>
 
-  <!-- stars + rocket scroll tracker -->
+  <!-- stars + rocket scroll tracker + project filters -->
   <script src="script.js"></script>
 </body>
 </html>
