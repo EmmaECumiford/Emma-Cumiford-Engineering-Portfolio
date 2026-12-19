@@ -31,34 +31,49 @@
     <a href="../projects.html" class="back-link">← All projects</a>
 
     <h1>CO₂ Recycling Life Support</h1>
-    <p class="project-meta">Personal project · Prototyping</p>
+    <p class="project-meta">Personal project · Brainstorming and component selection</p>
 
-    <!-- EDIT: replace with <img src="../images/co2-recycling.jpg" alt="..." class="project-hero"> -->
-    <div class="project-hero placeholder">Main project photo or render</div>
+    <img src="../images/zero1.jpg" alt="Planted aquarium that the system will feed with CO₂" class="project-hero">
 
     <h2>Overview</h2>
-    <p>Astronauts' life support systems have to recycle what the crew breathes out. This is a small version of that idea at home: capturing the CO₂ I exhale and using it to feed the aquatic plants in my fish tank.</p>
+    <p>My goal is to work in life support systems, which have to recycle what the crew breathes out. I have two fish tanks, and both are already fairly closed-loop systems, so I decided to start working toward that goal at home.</p>
+    <p>Each tank is named after a planet, and for my Mars tank I want vibrant red plants. Those reds usually need added CO₂, but aquarium CO₂ systems are expensive. Every breath I exhale is about 4% CO₂, so I set myself a challenge: capture the CO₂ I breathe out, clean and concentrate it, and use it to feed the plants in my tank.</p>
 
-    <h2>What I did</h2>
+    <h2>Current phase: component selection</h2>
+    <p>Right now I'm choosing the components for each stage of the system, with a budget under $200.</p>
     <ul>
-      <li><!-- EDIT --> How you're capturing the CO₂</li>
-      <li><!-- EDIT --> How you're delivering it to the tank</li>
-      <li><!-- EDIT --> How you're measuring and controlling it</li>
+      <li><strong>Intake:</strong> a mouthpiece with a one-way valve, so I only exhale into the system and always breathe in room air.</li>
+      <li><strong>Breath filter:</strong> a disposable bacterial/viral breathing filter to catch saliva and aerosols before they reach the damp parts of the system.</li>
+      <li><strong>Water removal:</strong> a condensation trap to drop out most of the moisture as liquid, then silica gel to remove what's left. Silica gel grabs water much more strongly than oxygen, nitrogen or CO₂, and it can be reused by baking it at about 120 °C.</li>
+      <li><strong>CO₂ capture:</strong> zeolite beads, which adsorb CO₂ while nitrogen and oxygen pass through and vent. Heating the zeolite releases the captured CO₂.</li>
+      <li><strong>Dust filter:</strong> a fine membrane filter after the silica and zeolite, so bead dust doesn't clog the valves or the diffuser.</li>
+      <!-- EDIT: add the tubing material once you pick it -->
+      <li><strong>Tubing:</strong> still choosing the material.</li>
+      <li><strong>Storage (still deciding):</strong>
+        <ul>
+          <li>Option A: heat the zeolite all at once and store the released CO₂ at near-ambient pressure in a gas bag.</li>
+          <li>Option B: keep the CO₂ stored in the zeolite itself and heat it a little at a time, releasing only what the tank needs, with no pressure vessel at all.</li>
+        </ul>
+      </li>
     </ul>
 
     <h2>Process</h2>
-    <p><!-- EDIT --> Your system design: the parts, how the gas moves through it, and how you keep CO₂ levels safe for the fish.</p>
+    <p>The system works like a small life support loop. My exhaled breath passes through a one-way valve and a breath filter, then a water trap and silica gel to dry it. Next it flows through a zeolite bed that captures the CO₂ and vents the nitrogen and oxygen. When the bed is heated, it releases concentrated CO₂ into storage. From there it's dosed into the tank through a low-pressure reactor or bell diffuser, and a check valve keeps tank water from siphoning back into the dry side of the system.</p>
 
     <figure>
-      <div class="project-hero placeholder">CAD, schematic, or test photo</div>
-      <figcaption>Caption explaining what this image shows.</figcaption>
+      <img src="../images/CO2blockdiagram.png" alt="Block diagram of the CO₂ recycling system" class="project-hero">
+      <figcaption>How breath moves from intake to the tank, through filtering, drying, capture, storage and dosing.</figcaption>
     </figure>
+
+    <h2>Sensing and control</h2>
+    <p>A microcontroller ties it together. It reads the tank's pH, which tracks dissolved CO₂, and turns dosing on or off to hold CO₂ in a range that's good for plants and safe for fish. Dosing shuts off at night, when plants stop using CO₂, and a drop checker in the tank works as a non-electronic backup.</p>
+    <p>Other sensors track humidity after the silica, zeolite temperature during heating, and CO₂ concentration before and after capture, so I can measure how well the system actually works.</p>
 
     <h2>Progress</h2>
     <!-- EDIT: update the % as you go (both numbers) -->
     <div class="progress">
-      <div class="progress-label"><span>Overall</span><span>20%</span></div>
-      <div class="progress-track"><div class="progress-fill" style="--progress: 20%"></div></div>
+      <div class="progress-label"><span>Overall</span><span>5%</span></div>
+      <div class="progress-track"><div class="progress-fill" style="--progress: 5%"></div></div>
     </div>
 
     <h2>Build log</h2>
@@ -66,8 +81,8 @@
     <ul class="timeline">
       <li>
         <p class="when">Dec 2026</p>
-        <h3>Concept and research</h3>
-        <p><!-- EDIT --> What you've figured out so far.</p>
+        <h3>Concept and component selection</h3>
+        <p>Mapped out the full system, from intake to dosing, and started choosing parts for each stage. Still deciding between two storage approaches and picking the tubing material.</p>
       </li>
     </ul>
 
@@ -75,7 +90,7 @@
     <p>Still in progress. Results will go here once the system is running.</p>
 
     <h2>Tools</h2>
-    <ul class="tags"><li>Life support</li><li>Sensors</li><li>Prototyping</li></ul>
+    <ul class="tags"><li>Life support</li><li>Gas separation</li><li>Sensors</li><li>Microcontrollers</li></ul>
   </main>
 
   <footer class="footer">
