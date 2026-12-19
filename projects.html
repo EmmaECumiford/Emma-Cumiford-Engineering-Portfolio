@@ -41,6 +41,7 @@
         <!-- Filter buttons: data-filter must match a card's data-category -->
         <div class="filters">
           <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="wip">In Progress</button>
           <button class="filter-btn" data-filter="nld">Next Level Devils</button>
           <button class="filter-btn" data-filter="wave">WAVE</button>
           <button class="filter-btn" data-filter="lspace">L'Space</button>
@@ -50,6 +51,54 @@
 
         <!-- To add a project: copy one <a class="project-card"> block -->
         <div class="project-grid">
+          <a href="projects/personal-pcb.html" class="wip-card project-card" data-category="wip">
+            <!-- EDIT: replace with <img src="images/....jpg" alt="..." class="card-img"> -->
+            <div class="card-img placeholder">Progress photo</div>
+            <div class="card-body">
+              <span class="status">In design</span>
+              <p class="org">Personal Project</p>
+              <h3>Custom PCB</h3>
+              <p><!-- EDIT --> A board I'm designing on my own: what it does and why I'm building it.</p>
+              <!-- EDIT: update the % as you go (both numbers) -->
+              <div class="progress">
+                <div class="progress-label"><span>Progress</span><span>30%</span></div>
+                <div class="progress-track"><div class="progress-fill" style="--progress: 30%"></div></div>
+              </div>
+              <span class="arrow">Follow the build →</span>
+            </div>
+          </a>
+          <a href="projects/co2-recycling.html" class="wip-card project-card" data-category="wip">
+            <!-- EDIT: replace with <img src="images/....jpg" alt="..." class="card-img"> -->
+            <div class="card-img placeholder">Progress photo</div>
+            <div class="card-body">
+              <span class="status">Prototyping</span>
+              <p class="org">Personal Project</p>
+              <h3>CO₂ Recycling Life Support</h3>
+              <p>Capturing the CO₂ I breathe out and feeding it to the plants in my fish tank, a small-scale take on life support recycling.</p>
+              <!-- EDIT: update the % as you go (both numbers) -->
+              <div class="progress">
+                <div class="progress-label"><span>Progress</span><span>20%</span></div>
+                <div class="progress-track"><div class="progress-fill" style="--progress: 20%"></div></div>
+              </div>
+              <span class="arrow">Follow the build →</span>
+            </div>
+          </a>
+          <a href="projects/lunabotics-2027.html" class="wip-card project-card" data-category="wip nld">
+            <!-- EDIT: replace with <img src="images/....jpg" alt="..." class="card-img"> -->
+            <div class="card-img placeholder">Progress photo</div>
+            <div class="card-body">
+              <span class="status">2026–2027 season</span>
+              <p class="org">Next Level Devils · NASA Lunabotics</p>
+              <h3>Lunabotics 2027</h3>
+              <p>This year's autonomous lunar excavator. Currently in the design review phase, starting with the Preliminary Design Review.</p>
+              <!-- EDIT: update the % as you go (both numbers) -->
+              <div class="progress">
+                <div class="progress-label"><span>Progress</span><span>25%</span></div>
+                <div class="progress-track"><div class="progress-fill" style="--progress: 25%"></div></div>
+              </div>
+              <span class="arrow">Follow the build →</span>
+            </div>
+          </a>
           <a href="projects/lunabotics.html" class="project-card" data-category="nld">
             <!-- EDIT: replace with <img src="images/....jpg" alt="..." class="card-img"> -->
             <div class="card-img placeholder">Project photo</div>

@@ -2,234 +2,192 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- This line makes the site fit phone screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Emma Cumiford | Robotics Engineering</title>
-  <meta name="description" content="Robotics engineering portfolio of Emma Cumiford, Arizona State University.">
-  <!-- Free fonts from Google Fonts: Michroma (wide headings) + Inter (body) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="Engineering portfolio of Emma Cumiford, robotics student at ASU.">
+
+  <style>
+    /* ===== STEP 1: BASIC STYLE =====
+       Keep it plain for now. Stars and scroll effects come later.
+       Colors are stored as variables so you can change them in one place. */
+    :root {
+      --bg: #0a0e27;        /* deep space navy */
+      --text: #e8e9f3;      /* soft white, easier on the eyes than pure white */
+      --muted: #9aa0c3;     /* for less important text */
+      --accent: #7dd3fc;    /* your one accent color, change it to whatever you like */
+      --card: #141a3a;      /* project card background */
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* Keeps text from stretching too wide on big screens */
+    section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 80px 20px;
+    }
+
+    h1 { font-size: clamp(2.5rem, 7vw, 4rem); margin: 0; line-height: 1.1; }
+    h2 { font-size: 2rem; margin-top: 0; }
+    a { color: var(--accent); }
+
+    nav {
+      position: sticky;
+      top: 0;
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(10, 14, 39, 0.85);
+      z-index: 10;
+    }
+    nav a { text-decoration: none; }
+
+    .project {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .project p { color: var(--muted); }
+
+    /* Placeholder box where your photos will go */
+    .photo {
+      background: #1e2550;
+      border-radius: 8px;
+      aspect-ratio: 16 / 9;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    /* The live stats on the "this website" card */
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 16px;
+    }
+    .stat strong { display: block; font-size: 1.8rem; color: var(--accent); }
+  </style>
 </head>
+
 <body>
 
-  <!-- ===== NAVIGATION (same on every page) ===== -->
-  <header class="nav">
-    <div class="container nav-inner">
-      <a href="index.html" class="logo">EMMA C.</a>
-      <nav>
-        <a href="index.html" class="active">Home</a>
-        <a href="projects.html">Projects</a>
-        <a href="internship.html">Internship</a>
-        <a href="about.html">About</a>
-        <a href="resume.pdf" class="nav-box" target="_blank">Resume</a>
-      </nav>
-    </div>
-  </header>
+  <!-- ===== NAVIGATION =====
+       Each link jumps to the section with the matching id -->
+  <nav>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
 
-  <main id="top">
+  <!-- ===== INTRO ===== -->
+  <section id="about">
+    <h1>Emma Cumiford</h1>
+    <p>Robotics engineering student at Arizona State University.</p>
+    <!-- TODO: 2–3 sentences about you. What do you love building? What are you looking for (internship, co-op, full time)? -->
+    <p>TODO: Write a short intro here.</p>
+  </section>
 
-    <!-- ===== HERO ===== -->
-    <!-- Add a photo as images/hero.jpg and it shows up behind this automatically -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-content">
-          <p class="label">Robotics Engineering · ASU</p>
-          <h1>Emma<br>Cumiford</h1>
-          <p>
-            <!-- EDIT -->
-            Robotics engineering student building hardware for space and
-            autonomous systems, from lunar regolith tools to underwater robots.
-            Seeking internships in robotics systems and GNC engineering.
-          </p>
-          <div class="buttons">
-            <a href="projects.html" class="btn btn-primary">View Projects</a>
-            <a href="#contact" class="btn btn-outline">Contact</a>
-          </div>
-        </div>
-      </div>
-    </section>
+  <!-- ===== PROJECTS =====
+       Copy one <article> block to add a new project.
+       For each one: the problem, what YOU did, and how it turned out. -->
+  <section id="projects">
+    <h2>Projects</h2>
 
-    <!-- ===== STAT CARDS ===== -->
-    <section class="stats">
-      <div class="container stats-grid">
-        <div class="stat">
-          <!-- rocket icon -->
-          <svg viewBox="0 0 48 48" fill="none" stroke-width="1.5">
-            <path d="M24 4c7 6 10 14 8 24h-16c-2-10 1-18 8-24z"/>
-            <circle cx="24" cy="18" r="3.5"/>
-            <path d="M16 28l-6 6 7 1M32 28l6 6-7 1M20 36l4 8 4-8"/>
-          </svg>
-          <h3>NASA Programs</h3>
-          <p class="stat-value">3</p>
-          <p>Lunabotics · Micro-G NExT · L'Space</p>
-        </div>
-        <div class="stat">
-          <!-- people icon -->
-          <svg viewBox="0 0 48 48" fill="none" stroke-width="1.5">
-            <circle cx="24" cy="15" r="6"/>
-            <path d="M12 40c0-7 5-12 12-12s12 5 12 12"/>
-            <circle cx="10" cy="19" r="4"/><circle cx="38" cy="19" r="4"/>
-            <path d="M3 36c0-4 3-8 7-8M45 36c0-4-3-8-7-8"/>
-          </svg>
-          <h3>Team Led</h3>
-          <p class="stat-value">30+</p>
-          <p>Vice President, Next Level Devils</p>
-        </div>
-        <div class="stat">
-          <!-- gear icon -->
-          <svg viewBox="0 0 48 48" fill="none" stroke-width="1.5">
-            <circle cx="24" cy="24" r="7"/>
-            <path d="M24 4v6M24 38v6M4 24h6M38 24h6M9.9 9.9l4.2 4.2M33.9 33.9l4.2 4.2M9.9 38.1l4.2-4.2M33.9 14.1l4.2-4.2"/>
-            <circle cx="24" cy="24" r="14"/>
-          </svg>
-          <h3>B.S.E. Robotics</h3>
-          <p class="stat-value">2028</p>
-          <p>Arizona State University</p>
-        </div>
-      </div>
-    </section>
+    <article class="project">
+      <div class="photo">Photo: PCB layout vs. finished board</div>
+      <h3>Self-Balancing Work Bench: motor control board</h3>
+      <p>TODO: The problem, your role (actuation board, motor control, code), and the result.</p>
+    </article>
 
-    <!-- ===== TOP 3 PROJECTS ===== -->
-    <!-- Keep this to your 3 strongest. Everything else lives on projects.html -->
-    <section id="featured" class="section">
-      <div class="container">
-        <p class="label">Featured Work</p>
-        <h2>Top Projects</h2>
-      </div>
-      <div class="container">
+    <article class="project">
+      <div class="photo">Photo: robot or CAD render</div>
+      <h3>NASA Lunabotics</h3>
+      <p>TODO: What the challenge is and what you contributed. Check with your team before posting design details.</p>
+    </article>
 
-        <div class="feature">
-          <div class="feature-text">
-            <p class="label">Next Level Devils</p>
-            <h2>Lunabotics</h2>
-            <p>Leading a team of 30+ building an autonomous lunar regolith excavator for NASA's Lunabotics Challenge. I developed the regolith sampler, designing the iris door that holds 4&nbsp;mm regolith while keeping grain orientation intact.</p>
-            <ul class="tags"><li>CAD</li><li>Mechanism design</li><li>Team leadership</li></ul>
-            <div class="buttons">
-              <a href="projects/lunabotics.html" class="btn btn-primary">View Project</a>
-            </div>
-          </div>
-          <div class="feature-img">
-            <!-- EDIT: replace with <img src="images/....jpg" alt="..."> -->
-            <div class="placeholder">Project photo</div>
-          </div>
-        </div>
+    <article class="project">
+      <div class="photo">Photo: dispensing system</div>
+      <h3>Internship: dispensing system</h3>
+      <p>TODO: What it does, what you designed or tested. Check with the company about what you can share.</p>
+    </article>
 
-        <div class="feature reverse">
-          <div class="feature-text">
-            <p class="label">Internship</p>
-            <h2>Dispensing System</h2>
-            <p><!-- EDIT --> Two sentences on the dispensing system you designed during your internship: what it dispenses, your role, and the result.</p>
-            <ul class="tags"><li>OpenFOAM</li><li>Circuits</li><li>Design</li></ul>
-            <div class="buttons">
-              <a href="internship.html" class="btn btn-primary">View Internship</a>
-            </div>
-          </div>
-          <div class="feature-img">
-            <!-- EDIT: replace with <img src="images/....jpg" alt="..."> -->
-            <div class="placeholder">Project photo</div>
-          </div>
-        </div>
+    <!-- The fun one. Keep it last. -->
+    <article class="project" id="this-site">
+      <h3>This website. You're looking at it.</h3>
+      <p>Built from scratch with HTML, CSS and JavaScript. The numbers below are live.</p>
+
+      <div class="stats">
+        <div class="stat"><strong id="scroll-stat">0%</strong>of the page scrolled</div>
+        <div class="stat"><strong id="time-stat">0s</strong>you've been here</div>
+        <!-- TODO later: once you add stars, show how many are on screen -->
+        <div class="stat"><strong id="star-stat">0</strong>stars on screen</div>
       </div>
 
-      <svg class="wave" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 110 C200 10 400 210 720 110 S1240 10 1440 110" opacity="0.9"/>
-        <path d="M0 120 C220 30 420 200 720 100 S1220 30 1440 120" opacity="0.6"/>
-        <path d="M0 100 C180 0 440 220 720 120 S1260 0 1440 100" opacity="0.5"/>
-        <path d="M0 130 C240 60 400 180 720 90 S1200 60 1440 130" opacity="0.35"/>
-        <path d="M0 90 C160 0 460 220 720 130 S1280 0 1440 90" opacity="0.25"/>
-        <path d="M0 140 C260 90 380 160 720 80 S1180 90 1440 140" opacity="0.2"/>
-      </svg>
-      <div class="container">
+      <p><a href="https://github.com/YOUR-USERNAME/YOUR-USERNAME.github.io">View the source code</a></p>
+    </article>
+  </section>
 
-        <div class="feature">
-          <div class="feature-text">
-            <p class="label">WAVE · RoboSub</p>
-            <h2>Thruster Hull</h2>
-            <p>Modeled the thruster hull for a 6-degree-of-freedom autonomous underwater vehicle with Firewheel STEM Institute's internationally top-ranked RoboSub team, making it 13% more space-efficient.</p>
-            <ul class="tags"><li>3D modeling</li><li>AUV</li><li>Robotics</li></ul>
-            <div class="buttons">
-              <a href="projects/wave-auv.html" class="btn btn-primary">View Project</a>
-            </div>
-          </div>
-          <div class="feature-img">
-            <!-- EDIT: replace with <img src="images/....jpg" alt="..."> -->
-            <div class="placeholder">Project photo</div>
-          </div>
-        </div>
-        <div class="buttons center">
-          <a href="projects.html" class="btn btn-outline">See all projects →</a>
-        </div>
-      </div>
-    </section>
+  <!-- ===== SKILLS ===== -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <!-- TODO: Edit this list. Only include things you could talk about in an interview. -->
+    <ul>
+      <li>PCB design: KiCad</li>
+      <li>Embedded C: PIC microcontrollers, MPLAB X</li>
+      <li>Simulation: OpenFOAM</li>
+      <li>Web: HTML, CSS, JavaScript</li>
+    </ul>
+  </section>
 
-    <!-- ===== EXPLORE THE OTHER PAGES ===== -->
-    <section class="section">
-      <div class="container">
-        <p class="label">Explore</p>
-        <h2>More about me</h2>
-        <div class="explore-grid">
-          <a href="projects.html" class="explore-card">
-            <h3>All Projects</h3>
-            <p>Club, class, and research projects, with the details behind each one.</p>
-            <span class="arrow">Browse projects →</span>
-          </a>
-          <a href="internship.html" class="explore-card">
-            <h3>Internship</h3>
-            <p>The dispensing system, fluid simulations in OpenFOAM, and circuit work.</p>
-            <span class="arrow">See my internship →</span>
-          </a>
-          <a href="about.html" class="explore-card">
-            <h3>About Me</h3>
-            <p>Leadership, certifications, and what I do outside engineering.</p>
-            <span class="arrow">Get to know me →</span>
-          </a>
-        </div>
-      </div>
-    </section>
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <!-- GitHub Pages can't run a contact form, so use plain links -->
+    <p>Email: <a href="mailto:you@example.com">you@example.com</a></p>
+    <p><a href="https://www.linkedin.com/in/YOUR-PROFILE">LinkedIn</a> ·
+       <a href="resume.pdf">Resume (PDF)</a></p>
+  </section>
 
-    <!-- ===== SKILLS ===== -->
-    <section id="skills" class="section">
-      <div class="container">
-        <p class="label">Toolkit</p>
-        <h2>Skills</h2>
-        <div class="skills">
-          <div><h3>Design &amp; Modeling</h3><ul><li>SOLIDWORKS</li><li>NX Siemens</li><li>Onshape</li><li>AutoCAD</li><li>KiCad</li></ul></div>
-          <div><h3>Fabrication</h3><ul><li>CNC machining</li><li>3D printing</li><li>Laser cutting</li><li>Rapid prototyping</li></ul></div>
-          <div><h3>Programming</h3><ul><li>C</li><li>Python</li><li>Java</li><li>C#</li></ul></div>
-          <div><h3>Analysis</h3><ul><li>OpenFOAM (CFD)</li><li>Circuit design</li><li>Technical proposal writing</li></ul></div>
-        </div>
-      </div>
-    </section>
+  <!-- ===== JAVASCRIPT =====
+       Scripts go at the bottom so the page shows up first. -->
+  <script>
+    // --- Live stat 1: how far down the page you've scrolled ---
+    const scrollStat = document.getElementById('scroll-stat');
 
-    <!-- ===== CONTACT ===== -->
-    <section id="contact" class="section">
-      <div class="container contact">
-        <p class="label">Contact</p>
-        <h2>Get in touch</h2>
-        <p>Open to internships in robotics systems and GNC engineering.</p>
-        <div class="buttons center">
-          <a href="mailto:Emma.Cumiford@gmail.com" class="btn btn-primary">Email Me</a>
-          <a href="https://www.linkedin.com/in/emmacumiford" class="btn btn-outline" target="_blank">LinkedIn</a>
-          <a href="resume.pdf" class="btn btn-outline" target="_blank">Resume</a>
-        </div>
-      </div>
-    </section>
+    window.addEventListener('scroll', () => {
+      // Total scrollable distance = full page height minus what fits on screen
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = Math.round((window.scrollY / maxScroll) * 100);
+      scrollStat.textContent = percent + '%';
+    });
 
-  </main>
+    // --- Live stat 2: how long you've been on the page ---
+    const timeStat = document.getElementById('time-stat');
+    const startTime = Date.now();
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <span>© 2026 Emma Cumiford</span>
-      <span>
-        <a href="mailto:Emma.Cumiford@gmail.com">Email</a> ·
-        <a href="https://www.linkedin.com/in/emmacumiford" target="_blank">LinkedIn</a>
-      </span>
-      <a href="index.html" class="logo">EMMA C.</a>
-    </div>
-  </footer>
+    setInterval(() => {
+      const seconds = Math.floor((Date.now() - startTime) / 1000);
+      timeStat.textContent = seconds + 's';
+    }, 1000); // runs every 1000 ms = 1 second
 
-  <!-- stars + rocket scroll tracker + project filters -->
-  <script src="script.js"></script>
+    // --- Live stat 3: stars on screen ---
+    // TODO: When you build the starfield, update this number:
+    // document.getElementById('star-stat').textContent = numberOfStars;
+  </script>
+
 </body>
 </html>
