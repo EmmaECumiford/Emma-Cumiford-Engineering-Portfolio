@@ -41,16 +41,16 @@
     <img src="../images/universialgrabber4.png" alt="CAD render of the octopus-inspired universal grabber" class="project-hero">
 
     <h2>Overview</h2>
-    <p>Underwater robots need to pick up objects of different shapes and sizes, so a grabber that only fits one shape is limiting. I designed two universal grabbers for our autonomous underwater vehicle, taking inspiration from octopus tentacles, which can curl around almost anything.</p>
+    <p>Underwater robots need to pick up objects of different shapes and sizes, so a grabber that only fits one shape is limiting. I designed two universal grabbers for our autonomous underwater vehicle, each taking a different approach: a tentacle arm inspired by octopuses, and a compliant gripper that molds itself to whatever it picks up.</p>
 
     <h2>What I did</h2>
     <ul>
-      <li>Designed two biomimetic universal grabbers based on octopus tentacles</li>
-      <li>Developed the tentacle geometry and the servo-driven cable actuation</li>
-      <li>Built and tested a working prototype</li>
+      <li>Designed a biomimetic tentacle grabber based on octopus arms, including its geometry and servo-driven cable actuation</li>
+      <li>Built and tested a working tentacle prototype</li>
+      <li>Designed and prototyped a second, compliant gripper that uses a passive pin net</li>
     </ul>
 
-    <h2>How it works</h2>
+    <h2>Grabber 1: Octopus tentacle</h2>
     <p>Each arm is a chain of segments shaped with basic geometry so that, when pulled, it swirls and curls inward instead of just bending. Three micro servos pull on fishing line running through the arm, a cable-driven approach inspired by capstan robotics. As the servos reel the line in, the arm wraps around the object it's grabbing, and letting the line out releases it.</p>
 
     <figure>
@@ -66,12 +66,26 @@
     </div>
     <p class="figcaption">Examples of the prototype's curling movement.</p>
 
+    <h2>Grabber 2: Compliant pin-net gripper</h2>
+    <p>The second grabber is a compliant gripper built around a passive pin net, like the pin art toys where you press your hand in and the pins hold its shape. The gripper lowers onto an object like a normal grabber, and the pins push back around it, taking on the object's shape so it can hold things of almost any form without needing to know their shape ahead of time. Because the pins are passive, it doesn't need any extra motors to conform.</p>
+
+    <figure>
+      <img src="../images/complaintgrabber2.png" alt="CAD render of the compliant pin-net gripper" class="project-hero">
+      <figcaption>The compliant gripper, with its passive pin net.</figcaption>
+    </figure>
+    <figure>
+      <img src="../images/compiantgrab.png" alt="Compliant gripper design" class="project-hero">
+      <!-- EDIT: adjust the caption if this image shows something different -->
+      <figcaption>Another view of the compliant gripper design.</figcaption>
+    </figure>
+
     <h2>Results</h2>
-    <p>I built a working prototype that curled and grabbed as designed, but its grab success rate wasn't high enough yet for competition. When I left the club because of scheduling, the member who took over didn't feel confident continuing such a dynamic mechanical design, so the grabbers weren't used on the final vehicle.</p>
+    <p><strong>Tentacle grabber:</strong> I built a working prototype that curled and grabbed as designed, but its grab success rate wasn't high enough yet for competition. When I left the club because of scheduling, the member who took over didn't feel confident continuing such a dynamic mechanical design, so it wasn't used on the final vehicle.</p>
+    <p><strong>Compliant gripper:</strong> I built one prototype, but it didn't perform well enough, so I scrapped the design and focused on the tentacle grabber.</p>
     <p>If I picked it back up, I'd focus on improving the grab rate, likely by refining the segment geometry and how much line tension each servo applies.</p>
 
     <h2>Tools</h2>
-    <ul class="tags"><li>Biomimetic design</li><li>Mechanical design</li><li>Cable actuation</li><li>Servos</li><li>Prototyping</li></ul>
+    <ul class="tags"><li>Biomimetic design</li><li>Mechanical design</li><li>Cable actuation</li><li>Compliant mechanisms</li><li>Servos</li><li>Prototyping</li></ul>
   </main>
 
   <footer class="footer">
