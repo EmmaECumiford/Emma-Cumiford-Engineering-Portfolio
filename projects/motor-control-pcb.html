@@ -10,6 +10,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Side-by-side photos (you can move this into style.css) */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 1.5rem 0 0.5rem; }
+    .gallery img { width: 100%; height: 340px; object-fit: cover; border-radius: 8px; }
+  </style>
 </head>
 <body>
 
@@ -78,9 +83,27 @@
       <figcaption>Bottom layer, with the ground pour.</figcaption>
     </figure>
 
+    <h2>The bare board</h2>
+    <p>The boards came back from fabrication without any silkscreen, so there were no part labels or outlines to go by during assembly.</p>
+    <div class="gallery">
+      <img src="../images/pcb_raw_front.jpg" alt="Bare motor control PCB, front side, with no silkscreen" loading="lazy">
+      <img src="../images/pcb_raw_back.jpg" alt="Bare motor control PCB, back side" loading="lazy">
+    </div>
+
+    <h2>The finished board</h2>
+    <p>The assembled board, soldered and wired into the system for testing.</p>
+    <div class="gallery">
+      <img src="../images/PCBproccess.jpg" alt="Finished motor control PCB wired up for testing" loading="lazy">
+      <img src="../images/PCBprosses2.jpg" alt="Finished motor control PCB connected in the system" loading="lazy">
+      <img src="../images/finishedpcb.png" alt="Completed motor control PCB with the Curiosity Nano and wiring" loading="lazy">
+    </div>
+
     <h2>Results</h2>
     <p>The board was fabricated, assembled and tested in the full system. For the final build, two LEDs stood in for the actuator to show the board's bidirectional control.</p>
-    <!-- EDIT: add what you'd change next time, for example a MOSFET driver for less heat, or an actuator with more stroke -->
+
+    <h3>What I'd do differently</h3>
+    <p>Honestly, my first board design had real problems. The board was too small, and the footprints were too small for the parts, so components didn't fit their pads and everything had to be wired by hand to get the board working. It passed the design rule check, but that check doesn't catch a footprint that's the wrong size for the actual part.</p>
+    <p>The boards also arrived with no silkscreen, which made assembly harder. Next time I send a PCB out, I'll check much more carefully before ordering: printing the layout at full scale and setting the real parts on it to confirm every footprint, giving the board more room, and reviewing the fabricator's preview to make sure the silkscreen is actually included.</p>
 
     <h2>Tools</h2>
     <ul class="tags"><li>KiCad</li><li>PCB design</li><li>Power budgeting</li><li>Embedded C</li><li>MPLAB X</li><li>PIC18</li></ul>
