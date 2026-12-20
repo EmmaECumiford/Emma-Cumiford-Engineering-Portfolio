@@ -585,16 +585,6 @@ p + p { margin-top: 1rem; }
   margin-top: 2rem;
 }
 
-/* Rocket flips around when you scroll up */
-.rocket { transition: transform 0.4s ease; }
-.rocket.going-up { rotate: none; }
-.rocket.going-up svg { rotate: 180deg; }
-.rocket svg { transition: rotate 0.4s ease; }
-
-@media (prefers-reduced-motion: reduce) {
-  .rocket { transition: none; }
-}
-
 /* ===== Rocket flip ===== */
 /* Uses "rotate" instead of "transform", so it won't fight your scroll tracker's movement */
 .rocket { transition: rotate 0.4s ease, opacity 0.2s; }

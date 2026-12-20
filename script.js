@@ -144,21 +144,6 @@ filterButtons.forEach((button) => {
   });
 });
 
-// Flip the rocket when the scroll direction changes
-{
-  const rocket = document.querySelector('.rocket'); // change .rocket to your rocket's class or id
-  let lastY = window.scrollY;
-
-  if (rocket) {
-    window.addEventListener('scroll', () => {
-      const y = window.scrollY;
-      if (y < lastY) rocket.classList.add('going-up');      // scrolling up
-      else if (y > lastY) rocket.classList.remove('going-up'); // scrolling down
-      lastY = y;
-    }, { passive: true });
-  }
-}
-
 // ===== Rocket: flips with scroll direction, explodes if you scroll frantically =====
 {
   const rocket = document.querySelector('.rocket'); // change .rocket to your rocket's class or id
@@ -166,12 +151,11 @@ filterButtons.forEach((button) => {
 
   let lastY = window.scrollY;
   let lastDir = 0;           // 1 = down, -1 = up
-  let lastFlip = 0;          // time of the last direction change
-  let franticStart = 0;      // when the frantic scrolling began
+  let flips = [];            // times of recent direction changes
   let exploding = false;
 
-  const FLIP_GAP = 500;      // ms allowed between flips to count as "frantic"
-  const FRANTIC_TIME = 5000; // ms of frantic scrolling before it explodes
+  const WINDOW_TIME = 5000;  // look at the last 5 seconds of scrolling
+  const FLIPS_NEEDED = 8;    // this many up/down switches in that time = boom
 
   const explode = () => {
     exploding = true;
@@ -211,7 +195,7 @@ filterButtons.forEach((button) => {
       setTimeout(() => {
         rocket.classList.remove('respawning');
         exploding = false;
-        franticStart = 0;
+        flips = [];
       }, 900);
     }, reduceMotion ? 300 : 900);
   };
@@ -228,13 +212,9 @@ filterButtons.forEach((button) => {
 
       if (dir !== lastDir) {
         const now = performance.now();
-        if (now - lastFlip < FLIP_GAP) {
-          if (!franticStart) franticStart = now;
-          if (now - franticStart >= FRANTIC_TIME) explode();
-        } else {
-          franticStart = 0; // too slow, start over
-        }
-        lastFlip = now;
+        if (lastDir !== 0) flips.push(now);                // count each up/down switch
+        flips = flips.filter(t => now - t < WINDOW_TIME);  // forget switches older than 5 s
+        if (flips.length >= FLIPS_NEEDED) explode();
         lastDir = dir;
       }
     }, { passive: true });
