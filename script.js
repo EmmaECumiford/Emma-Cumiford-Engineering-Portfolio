@@ -224,5 +224,3 @@ filterButtons.forEach((button) => {
     }, { passive: true });
   }
 }
-
-//oSSS
