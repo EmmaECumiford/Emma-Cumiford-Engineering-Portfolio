@@ -587,7 +587,9 @@ p + p { margin-top: 1rem; }
 
 /* Rocket flips around when you scroll up */
 .rocket { transition: transform 0.4s ease; }
-.rocket.going-up { transform: rotate(180deg); }
+.rocket.going-up { rotate: none; }
+.rocket.going-up svg { rotate: 180deg; }
+.rocket svg { transition: rotate 0.4s ease; }
 
 @media (prefers-reduced-motion: reduce) {
   .rocket { transition: none; }
@@ -596,7 +598,9 @@ p + p { margin-top: 1rem; }
 /* ===== Rocket flip ===== */
 /* Uses "rotate" instead of "transform", so it won't fight your scroll tracker's movement */
 .rocket { transition: rotate 0.4s ease, opacity 0.2s; }
-.rocket.going-up { rotate: 180deg; }
+.rocket.going-up { rotate: none; }
+.rocket.going-up svg { rotate: 180deg; }
+.rocket svg { transition: rotate 0.4s ease; }
 .rocket.exploded { opacity: 0; }
 
 /* New rocket falls in from the top of the screen */
