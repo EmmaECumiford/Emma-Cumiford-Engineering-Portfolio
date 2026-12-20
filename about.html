@@ -10,6 +10,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* About page extras (you can move this into style.css) */
+    .life-block { margin-top: 3rem; }
+    .life-block h3 { margin: 0 0 0.5rem; }
+    .life-block > p { max-width: 70ch; }
+    .photo-grid img { width: 100%; height: 280px; object-fit: cover; border-radius: 8px; display: block; }
+    .cert .kind.wip { color: #f2b84b; }
+  </style>
 </head>
 <body>
 
@@ -30,16 +38,13 @@
   <main>
     <section class="page-header">
       <div class="container about">
-        <!-- EDIT: replace with <img src="images/headshot.jpg" alt="Emma Cumiford" class="headshot"> -->
-        <div class="headshot placeholder">Headshot</div>
+        <!-- EDIT: swap for a real headshot when you have one, e.g. images/headshot.jpg -->
+        <img src="images/Alaska%202.jpg" alt="Emma Cumiford on a boat in Alaska" class="headshot">
         <div>
           <p class="label">About Me</p>
           <h1>Hi, I'm Emma</h1>
-          <p>
-            <!-- EDIT --> I'm a robotics engineering student at Arizona State
-            University (B.S.E., May 2028). Write a few sentences about what got
-            you into robotics and what kind of engineer you want to be.
-          </p>
+          <p>I'm a robotics engineering student at Arizona State University (B.S.E., May 2028). My goal is to work on life support systems, the hardware that keeps people alive in places that aren't built for us, like space and the deep ocean.</p>
+          <p>I like building things that move, sense and respond, from lunar excavators to underwater robots to a system that recycles my own breath for my fish tank. A lot of my ideas start with nature: my octopus-inspired grabber came straight from watching how ocean animals solve problems.</p>
         </div>
       </div>
     </section>
@@ -54,13 +59,7 @@
             <p class="when">Jan 2024 – Present</p>
             <h3>Next Level Devils</h3>
             <p class="role">Vice President &amp; Lunabotics Lead</p>
-            <p>Help run a student organization competing in NASA's Micro-G NExT, Lunabotics, and SUITS challenges. Organize and guide a team of 30+ building an autonomous lunar regolith excavator.</p>
-          </li>
-          <li>
-            <p class="when">Aug 2025 – Present</p>
-            <h3>Women in Autonomous Vehicle Systems (WAVE)</h3>
-            <p class="role">Mechanical Team · Firewheel STEM Institute RoboSub</p>
-            <p>Design mechanical systems for an autonomous underwater vehicle on an internationally top-ranked RoboSub team.</p>
+            <p>Help run a student organization competing in NASA's Micro-G NExT, Lunabotics, and SUITS challenges. Organize and guide a team of 30+ building an autonomous lunar regolith excavator, which was accepted to compete in NASA Lunabotics 2026–2027.</p>
           </li>
           <li>
             <p class="when">Jan 2026 – Present</p>
@@ -69,10 +68,10 @@
             <p>Training in technical proposal writing, mission concept development, and NASA's peer-review process.</p>
           </li>
           <li>
-            <p class="when">Oct 2024 – Present</p>
-            <h3>In-N-Out Burger</h3>
-            <p class="role">Level 4 Associate</p>
-            <p>Deliver quality under time pressure in a high-paced team environment.</p>
+            <p class="when">Aug 2025 – Feb 2026</p>
+            <h3>Women in Autonomous Vehicle Systems (WAVE)</h3>
+            <p class="role">Mechanical Team · Firewheel STEM Institute RoboSub</p>
+            <p>Designed mechanical systems, including a thruster hull and biomimetic grabbers, for an autonomous underwater vehicle on an internationally top-ranked RoboSub team.</p>
           </li>
         </ul>
       </div>
@@ -87,10 +86,25 @@
         <div class="cert-grid">
           <div class="cert">
             <p class="kind">Certification</p>
-            <h3>NX Siemens CAD Modeling</h3>
-            <p>May 2026</p>
-            <!-- EDIT: link to the certificate, or delete this line -->
-            <a href="#" target="_blank">View credential →</a>
+            <h3>MATLAB</h3>
+            <!-- EDIT: add the month you earned it, and a link to the certificate if you have one -->
+            <p>MathWorks</p>
+          </div>
+          <div class="cert">
+            <p class="kind wip">In progress</p>
+            <h3>Simulink</h3>
+            <p>MathWorks</p>
+          </div>
+          <div class="cert">
+            <p class="kind wip">In progress</p>
+            <h3>Python</h3>
+            <!-- EDIT: add the course or platform name -->
+            <p>Currently studying</p>
+          </div>
+          <div class="cert">
+            <p class="kind">Award</p>
+            <h3>NASA Lunabotics Accepted Team</h3>
+            <p>Dec 2026</p>
           </div>
           <div class="cert">
             <p class="kind">Award</p>
@@ -101,12 +115,6 @@
             <p class="kind">Honor</p>
             <h3>ASU Dean's List</h3>
             <p>Dec 2024 – Jun 2025</p>
-          </div>
-          <div class="cert">
-            <p class="kind">Certification</p>
-            <!-- EDIT -->
-            <h3>Add another certification</h3>
-            <p>Month Year</p>
           </div>
         </div>
       </div>
@@ -125,16 +133,48 @@
       <div class="container">
         <p class="label">Off the Clock</p>
         <h2>Outside the Lab</h2>
-        <p class="section-intro">
-          <!-- EDIT --> A couple of sentences about your life outside
-          engineering: hobbies, sports, travel, pets, what you do for fun.
-        </p>
-        <!-- EDIT: swap each placeholder for <img src="images/....jpg" alt="..."> -->
-        <div class="photo-grid">
-          <figure><div class="placeholder">Photo</div><figcaption>Caption: a hobby</figcaption></figure>
-          <figure><div class="placeholder">Photo</div><figcaption>Caption: somewhere you've been</figcaption></figure>
-          <figure><div class="placeholder">Photo</div><figcaption>Caption: friends, family, or a pet</figcaption></figure>
-          <figure><div class="placeholder">Photo</div><figcaption>Caption: something you're proud of</figcaption></figure>
+        <p class="section-intro">I'm a self-proclaimed hobby hoarder. If something lets me learn a new skill, push myself, or spend time with the people and animals I love, I'm probably already doing it.</p>
+
+        <!-- Martial arts and movement -->
+        <div class="life-block">
+          <h3>Tang Soo Do, ballet and pilates</h3>
+          <p>Martial arts, ballet and pilates keep me strong and focused, and Tang Soo Do also lets me give back to my community. All three reward the same thing engineering does: practicing the small, gritty details until they're second nature. That paid off recently when I won <strong>first place in sparring</strong> in my division at a Tang Soo Do competition.</p>
+          <div class="photo-grid">
+            <figure><img src="images/tsd2.jpg" alt="Emma's Tang Soo Do class lined up in uniform" loading="lazy"><figcaption>My Tang Soo Do community</figcaption></figure>
+            <figure><img src="images/tsd3.jpg" alt="Tang Soo Do sparring gear and first place medal" loading="lazy"><figcaption>First place in sparring</figcaption></figure>
+            <figure><img src="images/tsd1.png" alt="Collage from a Tang Soo Do competition" loading="lazy"><figcaption>Competition day</figcaption></figure>
+            <figure><img src="images/pilates1.jpg" alt="Pilates class" loading="lazy"><figcaption>Pilates, for balance and core strength</figcaption></figure>
+          </div>
+        </div>
+
+        <!-- Ocean animals and travel -->
+        <div class="life-block">
+          <h3>Ocean animals and travel</h3>
+          <p>Ocean animals have always inspired my work. I recently traveled to Alaska, where I got to see one of my favorite animals, killer whales, in the wild. Going to places where I can watch ocean animals in their natural habitat is an important part of my design process. Seeing how they move, grip and survive gives me ideas I'd never get from a textbook.</p>
+          <div class="photo-grid">
+            <figure><img src="images/alaska3.png" alt="Killer whales surfacing in Alaska" loading="lazy"><figcaption>Killer whales in Alaska</figcaption></figure>
+            <figure><img src="images/Alaska1.jpg" alt="Emma on a boat among Alaska's cliffs" loading="lazy"><figcaption>Exploring Alaska's coast</figcaption></figure>
+          </div>
+        </div>
+
+        <!-- Zero -->
+        <div class="life-block">
+          <h3>Meet Zero</h3>
+          <p>Zero is my snake, and I love him very much. He's named after the ghost dog from <em>The Nightmare Before Christmas</em>, and he's been my loyal companion, basically my Pokémon, for the last eight years.</p>
+          <div class="photo-grid">
+            <figure><img src="images/zero1.jpg" alt="Zero the snake in his enclosure" loading="lazy"><figcaption>Zero</figcaption></figure>
+          </div>
+        </div>
+
+        <!-- Night sky -->
+        <div class="life-block">
+          <h3>Looking up</h3>
+          <!-- EDIT: tweak this if astronomy means something different to you -->
+          <p>When I'm not looking at the ocean, I'm looking up. Taking photos of the moon and the night sky is a reminder of why I want to help build the systems that will get people out there.</p>
+          <div class="photo-grid">
+            <figure><img src="images/Astronomy1.jpg" alt="The moon photographed at night" loading="lazy"><figcaption>The moon</figcaption></figure>
+            <figure><img src="images/astronomy2.jpg" alt="Night sky full of stars" loading="lazy"><figcaption>The night sky</figcaption></figure>
+          </div>
         </div>
       </div>
     </section>
