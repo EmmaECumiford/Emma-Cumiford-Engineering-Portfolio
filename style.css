@@ -104,15 +104,20 @@ p + p { margin-top: 1rem; }
   display: flex;
   align-items: center;
   padding: 120px 0 80px;
-  /* Layers, top to bottom:
-     1. dark fade on the left so text stays readable
-     2. your photo (add images/hero.jpg — a space, robot, or lab photo)
-     3. fallback "planet glow", shown if there's no photo
-     (the stars come from script.js, behind everything) */
-  background:
-    linear-gradient(90deg, rgba(5,7,11,0.95) 0%, rgba(5,7,11,0.6) 45%, rgba(5,7,11,0.1) 100%),
-    url("images/hero.jpg") center / cover no-repeat,
-    radial-gradient(circle at 78% 40%, rgba(29,79,143,0.9) 0%, rgba(12,35,64,0.6) 22%, transparent 42%);
+}
+/* Blue "planet glow" behind the hero. It's a separate layer that extends
+   below the hero and fades out completely, so there's no hard edge. */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  bottom: -40vh;            /* reaches past the hero so the fade can finish */
+  z-index: -1;              /* behind the text, in front of the stars */
+  pointer-events: none;
+  background: radial-gradient(ellipse 40% 55% at 78% 35%,
+    rgba(29, 79, 143, 0.75) 0%,
+    rgba(12, 35, 64, 0.45) 45%,
+    rgba(12, 35, 64, 0) 100%);
 }
 .hero-content { max-width: 560px; }
 .hero h1 {
