@@ -33,36 +33,57 @@
     <h1>Motor Control PCB</h1>
     <p class="project-meta">EGR 304 Embedded Systems · Team project: Self-Balancing Work Bench · My role: actuation board, motor control, and code</p>
 
-    <!-- EDIT: replace with <img src="../images/motor-control-pcb.jpg" alt="..." class="project-hero"> -->
-    <div class="project-hero placeholder">Main project photo or render</div>
+    <img src="../images/PCB3D_iso.png" alt="3D isometric view of the motor control PCB in KiCad" class="project-hero">
 
     <h2>Overview</h2>
-    <p>Our team built a self-balancing work bench from separate boards linked by shared connectors. I was responsible for the actuation board: a PCB that drives a linear actuator in both directions from a microcontroller.</p>
+    <p>Our team built a self-balancing work bench from separate boards linked by shared connectors. Teammates' boards handled distance sensing and the IMU, and I was responsible for the actuation board: a PCB that lets a microcontroller drive an actuator in both directions to level the bench.</p>
+
+    <p class="doc-links">
+      <a href="https://emmaecumiford.github.io/emmaecumiford_EGR304_fall26.github.io/" target="_blank" rel="noopener">View my full datasheet site →</a><br>
+      <a href="https://asu-egr304-2026-f-208.github.io/" target="_blank" rel="noopener">View the team report →</a>
+    </p>
 
     <h2>What I did</h2>
     <ul>
-      <li>Designed the schematic and PCB layout in KiCad, following Peralta Labs PCB specifications, for fabrication by PCBWay</li>
-      <li>Chose the FAN8100N H-bridge IC to drive the actuator in both directions</li>
-      <li>Programmed a PIC18F57Q43 Curiosity Nano in MPLAB X</li>
-      <li>Integrated my board with teammates' distance-sensing and IMU boards</li>
+      <li>Selected the actuator and motor driver, and documented the trade-offs</li>
+      <li>Designed the schematic and two-layer PCB in KiCad, following Peralta Labs specifications, for fabrication by PCBWay</li>
+      <li>Built the power budget and sized the supply and regulator</li>
+      <li>Programmed a PIC18F57Q43 Curiosity Nano in MPLAB X to set the actuator's direction and speed with PWM</li>
+      <li>Integrated my board with my teammates' boards through the team connectors</li>
     </ul>
 
-    <h2>Process</h2>
-    <p><!-- EDIT --> How you picked the actuator and driver, and any layout challenges.</p>
+    <h2>Component selection</h2>
+    <p>I first picked a 12 V linear actuator, but it needed more voltage than the driver could handle, and one option drew up to 5 A. I switched to a small push-pull solenoid (DS-0420S) that runs straight off the board's 9 V supply and draws 0.58 A, well within the driver's limit. The trade-off is a very short stroke and low pull force.</p>
+    <p>For the driver, I used the FAN8100N, a dual-channel H-bridge that accepts the microcontroller's logic levels directly and comes in a through-hole package that's easy to prototype. Its downsides are a 9 V motor supply limit and more heat than a MOSFET-based driver.</p>
+
+    <h2>Power budget</h2>
+    <p>The 5 V rail draws about 1.12 A at worst case, or about 1.4 A with a 25% safety margin, which fits under the 1.5 A limit of the 5 V regulator. My original 650 mA wall supply was too small for this, so I replaced it with a 9 V, 2.2 A supply.</p>
+
+    <h2>PCB layout</h2>
+    <figure>
+      <img src="../images/PCB.png" alt="Top layer of the motor control PCB layout in KiCad" class="project-hero">
+      <figcaption>Full PCB layout: the Curiosity Nano runs along the left edge, the H-bridge sits near its drive pins, and the team connectors line the right edge.</figcaption>
+    </figure>
+    <ul>
+      <li><strong>Board:</strong> two-layer FR-4, 42.5 × 100 mm, within the 100 × 100 mm limit</li>
+      <li><strong>Power traces:</strong> 2.13 mm wide, sized for 2.5 A with a 10 °C temperature rise, and routed by hand</li>
+      <li><strong>Pours:</strong> a 5 V pour on top and a ground pour on the bottom</li>
+      <li><strong>Decoupling:</strong> capacitors at the regulator, the H-bridge and the Nano</li>
+      <li><strong>Testing:</strong> one connector doubles as a test header, exposing test points and both motor outputs</li>
+      <li><strong>Checks:</strong> passed KiCad's design rule check with no errors</li>
+    </ul>
 
     <figure>
-      <div class="project-hero placeholder">CAD, schematic, or test photo</div>
-      <figcaption>Caption explaining what this image shows.</figcaption>
+      <img src="../images/PCB_Bottom.png" alt="Bottom layer of the motor control PCB with ground pour" class="project-hero">
+      <figcaption>Bottom layer, with the ground pour.</figcaption>
     </figure>
 
-    <!-- EDIT: link to your class datasheet site, or delete this -->
-    <p><a href="#" target="_blank">Full documentation on my class datasheet site →</a></p>
-
     <h2>Results</h2>
-    <p>The final build demonstrated the board's bidirectional control using two LEDs in place of the actuator. <!-- EDIT: add what you'd change next time --></p>
+    <p>The board was fabricated, assembled and tested in the full system. For the final build, two LEDs stood in for the actuator to show the board's bidirectional control.</p>
+    <!-- EDIT: add what you'd change next time, for example a MOSFET driver for less heat, or an actuator with more stroke -->
 
     <h2>Tools</h2>
-    <ul class="tags"><li>KiCad</li><li>PCB design</li><li>Embedded C</li><li>MPLAB X</li><li>PIC18</li></ul>
+    <ul class="tags"><li>KiCad</li><li>PCB design</li><li>Power budgeting</li><li>Embedded C</li><li>MPLAB X</li><li>PIC18</li></ul>
   </main>
 
   <footer class="footer">
