@@ -10,6 +10,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <style>
+    .email-line { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin: 1rem 0 1.5rem; font-size: 1.1rem; }
+    .copy-email { cursor: pointer; font: inherit; font-size: 0.9rem; }
+  </style>
 </head>
 <body>
 
@@ -262,6 +266,11 @@
         <p class="label">Contact</p>
         <h2>Get in touch</h2>
         <p>Open to internships in robotics systems, GNC, and life support engineering.</p>
+        <!-- Email shown as text too, because "mailto" links only work if the visitor has an email app set up -->
+        <p class="email-line">
+          <a href="mailto:emma.cumiford@gmail.com">emma.cumiford@gmail.com</a>
+          <button type="button" class="btn btn-outline copy-email" data-email="emma.cumiford@gmail.com">Copy email</button>
+        </p>
         <div class="buttons center">
           <a href="mailto:emma.cumiford@gmail.com" class="btn btn-primary">Email Me</a>
           <a href="https://www.linkedin.com/in/emmacumiford" class="btn btn-outline" target="_blank">LinkedIn</a>
@@ -285,5 +294,19 @@
 
   <!-- stars + rocket scroll tracker + project filters -->
   <script src="script.js"></script>
+  <script>
+    // Copy email button: copies the address and briefly says "Copied!"
+    document.querySelectorAll('.copy-email').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.email);
+          btn.textContent = 'Copied!';
+        } catch (e) {
+          btn.textContent = btn.dataset.email;
+        }
+        setTimeout(() => { btn.textContent = 'Copy email'; }, 2000);
+      });
+    });
+  </script>
 </body>
 </html>
