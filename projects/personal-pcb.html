@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Custom PCB | Emma Cumiford</title>
+  <title>Lily Pad Touch Lamp | Emma Cumiford</title>
   <meta name="description" content="Robotics engineering portfolio of Emma Cumiford, Arizona State University.">
   <!-- Free fonts from Google Fonts: Michroma (wide headings) + Inter (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,35 +30,35 @@
   <main class="container project-page">
     <a href="../projects.html" class="back-link">← All projects</a>
 
-    <h1>Custom PCB</h1>
-    <p class="project-meta">Personal project · In design</p>
-
-    <!-- EDIT: replace with <img src="../images/personal-pcb.jpg" alt="..." class="project-hero"> -->
-    <div class="project-hero placeholder">Main project photo or render</div>
-
-    <h2>Overview</h2>
-    <p><!-- EDIT --> What the board does, what it's for, and why i decided to build it blah blah blah.</p>
-
-    <h2>What I did</h2>
-    <ul>
-      <li><!-- EDIT --> Defined the requirements</li>
-      <li><!-- EDIT --> Drew the schematic in KiCad</li>
-      <li><!-- EDIT --> Next: PCB layout and ordering boards</li>
-    </ul>
-
-    <h2>Process</h2>
-    <p><!-- EDIT --> Key part choices (microcontroller, power, connectors) and why.</p>
+    <h1>Lily Pad Touch Lamp</h1>
+    <p class="project-meta">Personal project · Brainstorming</p>
 
     <figure>
-      <div class="project-hero placeholder">CAD, schematic, or test photo</div>
-      <figcaption>Caption explaining what this image shows.</figcaption>
+      <img src="../images/lilypad.png" alt="Claude Monet painting of water lilies floating on blue water" class="project-hero">
+      <figcaption>Inspiration: Claude Monet, <em>Water Lilies</em></figcaption>
     </figure>
+
+    <h2>Overview</h2>
+    <p>A circuit board shaped like a lily pad, floating on top of a lamp that looks like a goldfish bowl. Touch the lily pad, and LEDs on its underside light up the bowl below, which is filled with a clear, non-conductive fluid.</p>
+    <p>I'm building this purely for more PCB experience. My first board, for my embedded systems class, taught me a lot through its mistakes, and this project is my chance to design one from start to finish with those lessons in mind.</p>
+
+    <h2>The design</h2>
+    <ul>
+      <li><strong>Lily pad board:</strong> a custom-shaped PCB outline instead of a plain rectangle, with the lily pad's veins and details drawn into the board itself</li>
+      <li><strong>Touch input:</strong> a TTP223 touch IC turns a copper pad on top of the board into a button</li>
+      <li><strong>Brain:</strong> an ESP32 reads the touch input and controls the lighting</li>
+      <li><strong>Lighting:</strong> LEDs on the bottom of the board that shine down into the bowl</li>
+      <li><strong>Lamp body:</strong> a goldfish bowl filled with a clear, non-conductive fluid, with the lily pad floating on top</li>
+    </ul>
+
+    <h2>What I'm doing differently this time</h2>
+    <p>My first PCB had footprints that were too small and came back without silkscreen, so everything had to be wired by hand. On this board I'm checking every footprint against the real parts before ordering, giving the layout more room, and confirming the silkscreen in the fabricator's preview.</p>
 
     <h2>Progress</h2>
     <!-- EDIT: update the % as you go (both numbers) -->
     <div class="progress">
-      <div class="progress-label"><span>Overall</span><span>30%</span></div>
-      <div class="progress-track"><div class="progress-fill" style="--progress: 30%"></div></div>
+      <div class="progress-label"><span>Overall</span><span>5%</span></div>
+      <div class="progress-track"><div class="progress-fill" style="--progress: 5%"></div></div>
     </div>
 
     <h2>Build log</h2>
@@ -66,21 +66,16 @@
     <ul class="timeline">
       <li>
         <p class="when">Dec 2026</p>
-        <h3>Schematic started</h3>
-        <p><!-- EDIT --> What i finished and learned.</p>
-      </li>
-      <li>
-        <p class="when">Month 2026</p>
-        <h3>Project kickoff</h3>
-        <p><!-- EDIT --> The idea and the goals for the board.</p>
+        <h3>Brainstorming</h3>
+        <p>Came up with the lily pad touch lamp idea and outlined the main parts: a custom-shaped board, touch input, bottom-facing LEDs, and a fish tank lamp body.</p>
       </li>
     </ul>
 
     <h2>Results</h2>
-    <p>Still in progress. Results will go here once the board is built and tested.</p>
+    <p>Still in progress. Results will go here once the board is built.</p>
 
     <h2>Tools</h2>
-    <ul class="tags"><li>KiCad</li><li>PCB design</li></ul>
+    <ul class="tags"><li>KiCad</li><li>PCB design</li><li>ESP32</li><li>TTP223</li><li>Touch sensing</li><li>LEDs</li></ul>
   </main>
 
   <footer class="footer">
