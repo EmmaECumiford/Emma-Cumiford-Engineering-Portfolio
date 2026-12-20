@@ -592,3 +592,43 @@ p + p { margin-top: 1rem; }
 @media (prefers-reduced-motion: reduce) {
   .rocket { transition: none; }
 }
+
+/* ===== Rocket flip ===== */
+/* Uses "rotate" instead of "transform", so it won't fight your scroll tracker's movement */
+.rocket { transition: rotate 0.4s ease, opacity 0.2s; }
+.rocket.going-up { rotate: 180deg; }
+.rocket.exploded { opacity: 0; }
+
+/* New rocket falls in from the top of the screen */
+.rocket.respawning { animation: rocket-drop 0.9s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes rocket-drop {
+  from { translate: 0 -100vh; }
+  to   { translate: 0 0; }
+}
+
+/* ===== Blue space explosion ===== */
+.boom { position: fixed; width: 0; height: 0; z-index: 9999; pointer-events: none; }
+.boom-flash, .boom-ring, .spark { position: absolute; border-radius: 50%; translate: -50% -50%; }
+.boom-flash {
+  width: 160px; height: 160px;
+  background: radial-gradient(circle, #fff 0%, #7dd3fc 35%, rgba(74, 144, 226, 0) 70%);
+  animation: boom-flash 0.5s ease-out forwards;
+}
+.boom-ring {
+  width: 40px; height: 40px; border: 3px solid #7dd3fc;
+  animation: boom-ring 0.7s ease-out forwards;
+}
+.spark {
+  width: 6px; height: 6px; box-shadow: 0 0 8px currentColor;
+  animation: spark-fly 0.9s ease-out forwards;
+}
+@keyframes boom-flash { from { scale: 0.2; opacity: 1; } to { scale: 1.6; opacity: 0; } }
+@keyframes boom-ring  { from { scale: 0.5; opacity: 1; } to { scale: 6; opacity: 0; } }
+@keyframes spark-fly {
+  from { transform: translate(0, 0) scale(1); opacity: 1; }
+  to   { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rocket, .rocket.respawning { transition: none; animation: none; }
+}

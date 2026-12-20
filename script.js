@@ -158,3 +158,85 @@ filterButtons.forEach((button) => {
     }, { passive: true });
   }
 }
+
+// ===== Rocket: flips with scroll direction, explodes if you scroll frantically =====
+{
+  const rocket = document.querySelector('.rocket'); // change .rocket to your rocket's class or id
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let lastY = window.scrollY;
+  let lastDir = 0;           // 1 = down, -1 = up
+  let lastFlip = 0;          // time of the last direction change
+  let franticStart = 0;      // when the frantic scrolling began
+  let exploding = false;
+
+  const FLIP_GAP = 500;      // ms allowed between flips to count as "frantic"
+  const FRANTIC_TIME = 5000; // ms of frantic scrolling before it explodes
+
+  const explode = () => {
+    exploding = true;
+    const box = rocket.getBoundingClientRect();
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+
+    rocket.classList.add('exploded'); // hide the old rocket
+
+    if (!reduceMotion) {
+      // Build the explosion: a flash, a shockwave ring, and flying sparks
+      const boom = document.createElement('div');
+      boom.className = 'boom';
+      boom.style.left = x + 'px';
+      boom.style.top = y + 'px';
+      boom.innerHTML = '<span class="boom-flash"></span><span class="boom-ring"></span>';
+      const colors = ['#ffffff', '#bfe4ff', '#7dd3fc', '#4a90e2', '#3b5bdb'];
+      for (let i = 0; i < 28; i++) {
+        const spark = document.createElement('span');
+        spark.className = 'spark';
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 60 + Math.random() * 120;
+        spark.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+        spark.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+        spark.style.background = colors[i % colors.length];
+        spark.style.animationDelay = Math.random() * 80 + 'ms';
+        boom.appendChild(spark);
+      }
+      document.body.appendChild(boom);
+      setTimeout(() => boom.remove(), 1200);
+    }
+
+    // After the explosion, a new rocket drops in from the top
+    setTimeout(() => {
+      rocket.classList.remove('exploded', 'going-up');
+      rocket.classList.add('respawning');
+      setTimeout(() => {
+        rocket.classList.remove('respawning');
+        exploding = false;
+        franticStart = 0;
+      }, 900);
+    }, reduceMotion ? 300 : 900);
+  };
+
+  if (rocket) {
+    window.addEventListener('scroll', () => {
+      if (exploding) return;
+      const y = window.scrollY;
+      const dir = y > lastY ? 1 : y < lastY ? -1 : 0;
+      lastY = y;
+      if (!dir) return;
+
+      rocket.classList.toggle('going-up', dir === -1); // flip the rocket
+
+      if (dir !== lastDir) {
+        const now = performance.now();
+        if (now - lastFlip < FLIP_GAP) {
+          if (!franticStart) franticStart = now;
+          if (now - franticStart >= FRANTIC_TIME) explode();
+        } else {
+          franticStart = 0; // too slow, start over
+        }
+        lastFlip = now;
+        lastDir = dir;
+      }
+    }, { passive: true });
+  }
+}
