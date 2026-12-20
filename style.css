@@ -611,15 +611,15 @@ p + p { margin-top: 1rem; }
 .boom-flash {
   width: 160px; height: 160px;
   background: radial-gradient(circle, #fff 0%, #7dd3fc 35%, rgba(74, 144, 226, 0) 70%);
-  animation: boom-flash 0.5s ease-out forwards;
+  animation: boom-flash 0.9s ease-out forwards;
 }
 .boom-ring {
   width: 40px; height: 40px; border: 3px solid #7dd3fc;
-  animation: boom-ring 0.7s ease-out forwards;
+  animation: boom-ring 1.3s ease-out forwards;
 }
 .spark {
   width: 6px; height: 6px; box-shadow: 0 0 8px currentColor;
-  animation: spark-fly 0.9s ease-out forwards;
+  animation: spark-fly 1.8s cubic-bezier(.15,.7,.3,1) forwards;
 }
 @keyframes boom-flash { from { scale: 0.2; opacity: 1; } to { scale: 1.6; opacity: 0; } }
 @keyframes boom-ring  { from { scale: 0.5; opacity: 1; } to { scale: 6; opacity: 0; } }
@@ -628,6 +628,18 @@ p + p { margin-top: 1rem; }
   to   { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
 }
 
+/* Small screen shake when the rocket explodes (the stars stay still) */
+.shaking main, .shaking header, .shaking footer { animation: shake 0.6s ease-in-out; }
+@keyframes shake {
+  0%, 100% { translate: 0 0; }
+  15% { translate: -6px 3px; }
+  30% { translate: 5px -4px; }
+  45% { translate: -4px 2px; }
+  60% { translate: 3px -2px; }
+  75% { translate: -2px 1px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rocket, .rocket.respawning { transition: none; animation: none; }
+  .shaking main, .shaking header, .shaking footer { animation: none; }
 }

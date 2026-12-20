@@ -155,7 +155,7 @@ filterButtons.forEach((button) => {
   let exploding = false;
 
   const WINDOW_TIME = 5000;  // look at the last 5 seconds of scrolling
-  const FLIPS_NEEDED = 8;    // this many up/down switches in that time = boom
+  const FLIPS_NEEDED = 5;    // this many up/down switches in that time = boom
 
   const explode = () => {
     exploding = true;
@@ -185,7 +185,11 @@ filterButtons.forEach((button) => {
         boom.appendChild(spark);
       }
       document.body.appendChild(boom);
-      setTimeout(() => boom.remove(), 1200);
+      setTimeout(() => boom.remove(), 2200);
+
+      // Shake the page a little
+      document.body.classList.add('shaking');
+      setTimeout(() => document.body.classList.remove('shaking'), 600);
     }
 
     // After the explosion, a new rocket drops in from the top
@@ -197,7 +201,7 @@ filterButtons.forEach((button) => {
         exploding = false;
         flips = [];
       }, 900);
-    }, reduceMotion ? 300 : 900);
+    }, reduceMotion ? 300 : 1600);
   };
 
   if (rocket) {
