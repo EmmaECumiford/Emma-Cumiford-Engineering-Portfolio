@@ -10,6 +10,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* Skill filter dropdown */
+    .skill-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 1rem 0 2rem; }
+    .skill-filter label { font-size: 0.95rem; opacity: 0.8; }
+    #skill-select {
+      font: inherit; font-size: 16px; color: inherit; background: transparent;
+      border: 1px solid var(--accent, #4a90e2); border-radius: 6px; padding: 10px 36px 10px 14px; min-height: 44px; cursor: pointer;
+      appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+      background-position: right 18px center, right 12px center; background-size: 6px 6px; background-repeat: no-repeat;
+    }
+    #skill-select option { background: #0a0e27; color: #e8e9f3; }
+    .skill-count { font-size: 0.9rem; opacity: 0.7; }
+    /* Cards hidden by the skill filter (separate from the category buttons, so both filters stack) */
+    .project-card.skill-hidden { display: none !important; }
+  </style>
 </head>
 <body>
 
@@ -49,9 +65,27 @@
           <button class="filter-btn" data-filter="internship">Internship</button>
         </div>
 
+        <!-- Skill filter: works together with the buttons above.
+             Each card lists its skills in data-skills="..." -->
+        <div class="skill-filter">
+          <label for="skill-select">Filter by skill</label>
+          <select id="skill-select">
+            <option value="all">All skills</option>
+            <option value="mechanical">Mechanical design</option>
+            <option value="cad">CAD</option>
+            <option value="electronics">Electronics and PCBs</option>
+            <option value="programming">Programming</option>
+            <option value="simulation">Simulation</option>
+            <option value="manufacturing">Manufacturing</option>
+            <option value="testing">Testing</option>
+            <option value="leadership">Leadership and communication</option>
+          </select>
+          <span id="skill-count" class="skill-count"></span>
+        </div>
+
         <!-- To add a project: copy one <a class="project-card"> block -->
         <div class="project-grid">
-          <a href="projects/personal-pcb.html" class="wip-card project-card" data-category="wip">
+          <a href="projects/personal-pcb.html" class="wip-card project-card" data-category="wip" data-skills="electronics programming">
             <img src="images/lilypad.png" alt="Monet painting of water lilies, the inspiration for the lamp" class="card-img" loading="lazy">
             <div class="card-body">
               <span class="status">Brainstorming</span>
@@ -66,7 +100,7 @@
               <span class="arrow">Follow the build →</span>
             </div>
           </a>
-          <a href="projects/co2-recycling.html" class="wip-card project-card" data-category="wip">
+          <a href="projects/co2-recycling.html" class="wip-card project-card" data-category="wip" data-skills="mechanical electronics programming">
             <img src="images/zero1.jpg" alt="Fish tank plants for the CO2 recycling project" class="card-img" loading="lazy">
             <div class="card-body">
               <span class="status">Component selection</span>
@@ -81,7 +115,7 @@
               <span class="arrow">Follow the build →</span>
             </div>
           </a>
-          <a href="projects/lunabotics-2027.html" class="wip-card project-card" data-category="wip nld">
+          <a href="projects/lunabotics-2027.html" class="wip-card project-card" data-category="wip nld" data-skills="programming leadership">
             <img src="images/Lunabotics%20procces1.png" alt="Lunabotics 2027 design process diagram" class="card-img" loading="lazy">
             <div class="card-body">
               <span class="status">2026–2027 season</span>
@@ -96,7 +130,7 @@
               <span class="arrow">Follow the build →</span>
             </div>
           </a>
-          <a href="projects/micro-g-next.html" class="project-card" data-category="nld">
+          <a href="projects/micro-g-next.html" class="project-card" data-category="nld" data-skills="mechanical cad manufacturing testing">
             <img src="images/CUPLEAstronaut.png" alt="Lunar EVA regolith tool being tested underwater at NASA" class="card-img" loading="lazy">
             <div class="card-body">
               <p class="org">Next Level Devils · NASA Micro-G NExT</p>
@@ -107,7 +141,7 @@
             </div>
           </a>
 
-          <a href="projects/wave-auv.html" class="project-card" data-category="wave">
+          <a href="projects/wave-auv.html" class="project-card" data-category="wave" data-skills="mechanical cad manufacturing">
             <img src="images/thrusterhull1.jpg" alt="3D printed AUV thruster hull" class="card-img" loading="lazy">
             <div class="card-body">
               <p class="org">WAVE · RoboSub</p>
@@ -118,7 +152,7 @@
             </div>
           </a>
 
-          <a href="projects/universal-grabbers.html" class="project-card" data-category="wave">
+          <a href="projects/universal-grabbers.html" class="project-card" data-category="wave" data-skills="mechanical cad testing">
             <img src="images/universialgrabber5.png" alt="CAD render of the universal grabber" class="card-img" loading="lazy">
             <div class="card-body">
               <p class="org">WAVE · RoboSub</p>
@@ -129,7 +163,7 @@
             </div>
           </a>
 
-          <a href="projects/npwee.html" class="project-card" data-category="lspace">
+          <a href="projects/npwee.html" class="project-card" data-category="lspace" data-skills="leadership">
             <img src="images/npwee1.png" alt="NPWEE mission proposal graphic" class="card-img" loading="lazy">
             <div class="card-body">
               <p class="org">L'Space · NPWEE</p>
@@ -140,7 +174,7 @@
             </div>
           </a>
 
-          <a href="projects/motor-control-pcb.html" class="project-card" data-category="class">
+          <a href="projects/motor-control-pcb.html" class="project-card" data-category="class" data-skills="electronics programming">
             <img src="images/PCB3D_iso.png" alt="3D view of the motor control PCB in KiCad" class="card-img" loading="lazy">
             <div class="card-body">
               <p class="org">Class · EGR 304</p>
@@ -151,7 +185,7 @@
             </div>
           </a>
 
-          <a href="internship.html" class="project-card" data-category="internship">
+          <a href="internship.html" class="project-card" data-category="internship" data-skills="mechanical electronics simulation manufacturing testing">
             <!-- CHECK: confirm with the company this photo is OK to post (patent) -->
             <img src="images/dispense%20system1.jpg" alt="Dispensing system from my internship" class="card-img" loading="lazy">
             <div class="card-body">
@@ -163,7 +197,18 @@
             </div>
           </a>
 
-          <a href="projects/arduino-trapdoor.html" class="project-card" data-category="class">
+          <a href="projects/battlebots.html" class="project-card" data-category="club" data-skills="electronics cad manufacturing testing">
+            <img src="images/battlebots1.jpg" alt="Purple and yellow combat robot on the workbench" class="card-img" loading="lazy">
+            <div class="card-body">
+              <p class="org">Rossum Rumblers Robotics</p>
+              <h3>Combat Robot</h3>
+              <p>Electrical system, on-site repairs and CAD for a battlebot that took first place.</p>
+              <ul class="tags"><li>Electrical</li><li>Soldering</li><li>CAD</li></ul>
+              <span class="arrow">View details →</span>
+            </div>
+          </a>
+
+          <a href="projects/arduino-trapdoor.html" class="project-card" data-category="class" data-skills="electronics programming leadership">
             <img src="images/trapdoor2.jpg" alt="Arduino-controlled trap door prototype" class="card-img" loading="lazy">
             <div class="card-body">
               <p class="org">Class · EGR 101</p>
@@ -174,7 +219,7 @@
             </div>
           </a>
 
-          <a href="projects/cooling-system.html" class="project-card" data-category="class">
+          <a href="projects/cooling-system.html" class="project-card" data-category="class" data-skills="mechanical cad manufacturing testing leadership">
             <img src="images/coolingsysetm3.jpg" alt="Mobile cooling system with copper coil" class="card-img" loading="lazy">
             <div class="card-body">
               <p class="org">Class · EGR 218 Materials and Manufacturing</p>
@@ -186,7 +231,7 @@
           </a>
 
           <!-- The fun one: this website itself -->
-          <a href="projects/this-website.html" class="project-card" data-category="personal">
+          <a href="projects/this-website.html" class="project-card" data-category="personal" data-skills="programming">
             <div class="card-img placeholder">You're looking at it.</div>
             <div class="card-body">
               <p class="org">Personal Project</p>
@@ -214,5 +259,24 @@
 
   <!-- stars + rocket scroll tracker + project filters -->
   <script src="script.js"></script>
+  <script>
+    // Skill filter: hides cards that don't list the chosen skill
+    {
+      const select = document.getElementById('skill-select');
+      const count = document.getElementById('skill-count');
+      const cards = document.querySelectorAll('.project-card');
+      select.addEventListener('change', () => {
+        const skill = select.value;
+        let shown = 0;
+        cards.forEach(card => {
+          const skills = (card.dataset.skills || '').split(' ');
+          const match = skill === 'all' || skills.includes(skill);
+          card.classList.toggle('skill-hidden', !match);
+          if (match) shown++;
+        });
+        count.textContent = skill === 'all' ? '' : shown + (shown === 1 ? ' project' : ' projects');
+      });
+    }
+  </script>
 </body>
 </html>
