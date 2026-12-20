@@ -580,3 +580,7 @@ p + p { margin-top: 1rem; }
 .project-page > img.project-hero {
   object-fit: cover;
 }
+
+.project-page h3 {
+  margin-top: 2rem;
+}
