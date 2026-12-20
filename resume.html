@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume | Emma Cumiford</title>
+  <meta name="description" content="Resume of Emma Cumiford, robotics engineering student at Arizona State University.">
+  <!-- Free fonts from Google Fonts: Michroma (wide headings) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* The resume viewer: shows the PDF right on the page */
+    .resume-viewer {
+      width: 100%; max-width: 900px; height: 1150px; margin: 2rem auto 0; display: block;
+      border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 10px; background: #fff;
+    }
+    .resume-note { font-size: 0.9rem; opacity: 0.7; margin-top: 1rem; }
+    /* Phones usually can't show a PDF inside a page, so hide the viewer there and rely on the buttons */
+    @media (max-width: 700px) {
+      .resume-viewer { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION (same on every page) ===== -->
+  <header class="nav page-nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">EMMA C.</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="internship.html">Internship</a>
+        <a href="about.html">About</a>
+        <a href="resume.html" class="nav-box active">Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <p class="label">Experience</p>
+        <h1>Resume</h1>
+        <p>A one-page overview of my education, experience, and skills. Read it here or download a copy.</p>
+        <div class="buttons">
+          <a href="resume.pdf" class="btn btn-primary" download="Emma Cumiford Resume.pdf">Download PDF</a>
+          <a href="resume.html" class="btn btn-outline" rel="noopener">Open in new tab</a>
+        </div>
+        <p class="resume-note">On a phone? Use the buttons above to open or download it.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <iframe class="resume-viewer" src="resume.pdf" title="Emma Cumiford's resume"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Emma Cumiford</span>
+      <span>
+        <a href="mailto:emma.cumiford@gmail.com">emma.cumiford@gmail.com</a> ·
+        <a href="https://www.linkedin.com/in/emmacumiford" target="_blank">LinkedIn</a>
+      </span>
+      <a href="index.html" class="logo">EMMA C.</a>
+    </div>
+  </footer>
+
+  <!-- stars + rocket scroll tracker + project filters -->
+  <script src="script.js"></script>
+</body>
+</html>
