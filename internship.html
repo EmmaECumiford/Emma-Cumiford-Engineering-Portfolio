@@ -32,16 +32,12 @@
       <div class="container">
         <p class="label">Experience</p>
         <h1>Engineering Internship</h1>
-        <p>
-          <!-- EDIT --> One or two sentences on the company, what the team does,
-          and what you were brought on to do.
-        </p>
+        <p>I joined RokPaper as an industrial manufacturing engineering intern in May 2026, and was hired on part time afterward. My main project was designing a system to dispense a non-Newtonian fluid for industrial manufacturing.</p>
         <div class="info-row">
-          <!-- EDIT -->
-          <div><span>Company</span><strong>Company name</strong></div>
-          <div><span>Role</span><strong>Engineering Intern</strong></div>
-          <div><span>Dates</span><strong>Month 2026 – Month 2026</strong></div>
-          <div><span>Location</span><strong>City, AZ</strong></div>
+          <div><span>Company</span><strong>RokPaper</strong></div>
+          <div><span>Role</span><strong>Industrial Manufacturing Engineering Intern, now part time</strong></div>
+          <div><span>Dates</span><strong>May 2026 – Present</strong></div>
+          <div><span>Location</span><strong>Mesa, AZ</strong></div>
         </div>
       </div>
     </section>
@@ -53,31 +49,36 @@
           <div class="feature-text">
             <p class="label">Main Project</p>
             <h2>Dispensing System</h2>
-            <p>
-              <!-- EDIT --> What the system dispenses, why the company needed
-              it, and what you were responsible for.
-            </p>
-            <ul class="tags"><li>Mechanical design</li><li>OpenFOAM</li><li>Circuits</li></ul>
+            <p>A pneumatic system that dispenses precise amounts of a non-Newtonian fluid for industrial manufacturing. I designed and built the first two prototypes, from the control circuit to the frame.</p>
+            <ul class="tags"><li>Pneumatics</li><li>Circuits</li><li>MATLAB simulation</li><li>CFD</li><li>Mechanics of materials</li></ul>
           </div>
           <div class="feature-img">
-            <!-- EDIT: replace with <img src="images/dispensing-system.jpg" alt="..."> -->
-            <div class="placeholder">Dispensing system photo or CAD</div>
+            <img src="images/dispense%20system1.jpg" alt="Dispensing system prototype mounted over the production line">
           </div>
         </div>
       </div>
 
       <div class="container project-page" style="padding-top: 0;">
         <h2>The problem</h2>
-        <p><!-- EDIT --> What wasn't working before, or what the company needed.</p>
+        <p>The fluid is non-Newtonian, meaning its thickness changes with how it's pushed, which makes it hard to dispense in consistent amounts. The company needed a system that could dispense set amounts reliably, using materials that could handle the fluid.</p>
+
         <h2>What I did</h2>
         <ul>
-          <!-- EDIT: start each one with a strong verb -->
-          <li>Designed ...</li>
-          <li>Simulated ...</li>
-          <li>Built and tested ...</li>
+          <li>Designed a dispensing system using a solenoid valve and relay timer to control how much fluid is released</li>
+          <li>Built a control circuit that runs the pneumatic system from the ground with a set timer</li>
+          <li>Built a manual XY axis and a mount for the solenoid and pneumatic valves, using recycled parts</li>
+          <li>Researched materials that could handle the fluid's constraints</li>
+          <li>Ran mechanics of materials calculations to make sure the structure could support its own weight</li>
+          <li>Wrote a MATLAB simulation to choose the right compressor for the system</li>
+          <li>Developed the first two prototypes</li>
         </ul>
+
         <h2>Results</h2>
-        <p><!-- EDIT --> What changed because of your work. Numbers help (accuracy, speed, cost, time saved).</p>
+        <ul class="stat-list">
+          <li><strong>0.03–0.09%</strong> error between the amount dispensed and the calculated amount, thanks to the circuit's very low latency</li>
+          <li><strong>2</strong> working prototypes, built partly from recycled parts</li>
+        </ul>
+        <p>After the second prototype, the project was handed to an engineer with eight more years of experience. My recommendations for moving forward were taken into account and implemented, which made for a smooth transition.</p>
       </div>
     </section>
 
@@ -96,29 +97,37 @@
         <h2>Behind the system</h2>
         <div class="work-grid">
           <div class="work-card">
-            <!-- EDIT: replace with <img src="images/openfoam.jpg" alt="..." class="card-img"> -->
-            <div class="card-img placeholder">Simulation screenshot</div>
+            <img src="images/dispense%20sysetmcir.jpg" alt="Control circuit enclosure for the dispensing system" class="card-img" loading="lazy">
             <div class="card-body">
-              <h3>Fluid Testing in OpenFOAM</h3>
-              <p><!-- EDIT --> What flow you simulated and what you learned from it.</p>
-              <ul><li>What you set up (mesh, solver, boundary conditions)</li><li>What the results told you</li></ul>
+              <h3>Control Circuit</h3>
+              <p>A circuit that controls the pneumatic system from the ground and runs it on a set timer.</p>
+              <ul><li>Solenoid valve switched by a relay timer</li><li>Latency low enough to stay within 0.03–0.09% of the calculated amount</li></ul>
             </div>
           </div>
           <div class="work-card">
-            <div class="card-img placeholder">Circuit or schematic photo</div>
+            <img src="images/pressuresim.png" alt="MATLAB plot of tank pressure versus elapsed time" class="card-img" loading="lazy">
             <div class="card-body">
-              <h3>Circuits</h3>
-              <p><!-- EDIT --> What the circuit controls or measures in the system.</p>
-              <ul><li>What you designed or wired</li><li>How you tested it</li></ul>
+              <h3>Compressor Simulation</h3>
+              <p>A MATLAB model of the air tank's pressure as the system dispenses and the compressor recharges.</p>
+              <ul><li>Takes each compressor's airflow ratings and tank size</li><li>Flags compressors that can't keep up, and proved accurate enough to base the decision on</li></ul>
+              <!-- EDIT: change the path if your PDF is somewhere else or has a different name -->
+              <p><a href="docs/simulinkdespensesim.pdf" target="_blank" rel="noopener">View the simulation code (PDF) →</a></p>
             </div>
           </div>
           <div class="work-card">
-            <div class="card-img placeholder">Photo</div>
+            <img src="images/dispense%20sysetm2.jpg" alt="Dispensing system frame and pneumatic lines over the line" class="card-img" loading="lazy">
             <div class="card-body">
-              <h3>Other Work</h3>
-              <p><!-- EDIT --> Anything else: testing, documentation, fabrication, presentations.</p>
+              <h3>Structure and Materials</h3>
+              <p>The frame, mount and material choices that hold the system together.</p>
+              <ul><li>Manual XY axis and valve mount built from recycled parts</li><li>Mechanics of materials checks on the structure</li><li>Materials chosen to handle the fluid</li></ul>
             </div>
           </div>
+        </div>
+
+        <div class="project-page" style="padding: 2.5rem 0 0;">
+          <h3>Fluid Simulation: OpenFOAM to Fusion CFD</h3>
+          <p>I spent about a week and a half running fluid simulations in OpenFOAM, setting up the constraints and the fluid's behavior by hand in the terminal. OpenFOAM didn't give me strong results, but working through it taught me how a CFD setup actually works under the hood. When I moved to Fusion's CFD trial, I got much better results, much faster, because of everything OpenFOAM had forced me to learn.</p>
+          <p>The fluid properties and simulation details are proprietary, so I can't share specifics or images here.</p>
         </div>
       </div>
     </section>
@@ -127,9 +136,8 @@
       <div class="container">
         <p class="label">Takeaways</p>
         <h2>Skills I built</h2>
-        <!-- EDIT -->
         <ul class="tags">
-          <li>OpenFOAM</li><li>Circuit design</li><li>Prototyping</li><li>Design reviews</li>
+          <li>Pneumatics</li><li>Circuit design</li><li>MATLAB</li><li>Mechanics of materials</li><li>Material selection</li><li>Prototyping</li><li>OpenFOAM</li><li>Fusion CFD</li>
         </ul>
       </div>
     </section>
