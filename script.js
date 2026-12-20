@@ -155,7 +155,7 @@ filterButtons.forEach((button) => {
   let exploding = false;
 
   const WINDOW_TIME = 5000;  // look at the last 5 seconds of scrolling
-  const FLIPS_NEEDED = 5;    // this many up/down switches in that time = boom
+  const FLIPS_NEEDED = 6;    // this many up/down switches in that time = boom
 
   const explode = () => {
     exploding = true;
