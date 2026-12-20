@@ -584,3 +584,11 @@ p + p { margin-top: 1rem; }
 .project-page h3 {
   margin-top: 2rem;
 }
+
+/* Rocket flips around when you scroll up */
+.rocket { transition: transform 0.4s ease; }
+.rocket.going-up { transform: rotate(180deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rocket { transition: none; }
+}

@@ -143,3 +143,18 @@ filterButtons.forEach((button) => {
     });
   });
 });
+
+// Flip the rocket when the scroll direction changes
+{
+  const rocket = document.querySelector('.rocket'); // change .rocket to your rocket's class or id
+  let lastY = window.scrollY;
+
+  if (rocket) {
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y < lastY) rocket.classList.add('going-up');      // scrolling up
+      else if (y > lastY) rocket.classList.remove('going-up'); // scrolling down
+      lastY = y;
+    }, { passive: true });
+  }
+}
