@@ -68,15 +68,35 @@
           <li>Built a control circuit that runs the pneumatic system from the ground with a set timer</li>
           <li>Built a manual XY axis and a mount for the solenoid and pneumatic valves, using recycled parts</li>
           <li>Researched materials that could handle the fluid's constraints</li>
+          <li>Used CFD and physical flow testing to get the fluid dispensing evenly while the system moves</li>
           <li>Ran mechanics of materials calculations to make sure the structure could support its own weight</li>
           <li>Wrote a MATLAB simulation to choose the right compressor for the system</li>
           <li>Developed the first two prototypes</li>
         </ul>
 
+        <h2>Dispensing evenly on a moving axis</h2>
+        <p>A big part of the project was getting the fluid to come out evenly. The dispenser rides on an X axis, so it's constantly moving while it dispenses. On top of that, the path to the valve matters: in fluid dynamics, even a single right-angle bend 30 feet up the line can change how the fluid comes out.</p>
+        <ul>
+          <li>Used CFD simulation to understand how the line's layout affects flow at the valve</li>
+          <li>Tested how the fluid actually flows through the pipes I was using</li>
+        </ul>
+
+        <h2>The control circuit</h2>
+        <p>The whole system had to run off the dispenser's existing 24 V power supply, but the components within budget were 5 V parts. I designed a circuit that steps the 24 V down to 5 V and uses a switch to trigger the relay timer, which opens the solenoid valve for a set time.</p>
+        <ul>
+          <li>Did the electrical math to make sure nothing on the dispenser itself would get fried</li>
+          <li>Made the buttons for the relay timer</li>
+          <li>Soldered the full circuit</li>
+          <li>Built a chassis that mounts directly to the system</li>
+          <li>Machined a clear acrylic front panel, so the circuit can be seen at a glance and opened up for changes</li>
+        </ul>
+        <p>This circuit is still in use on the machine today. Its trigger has since been embedded into a more automated system.</p>
+
         <h2>Results</h2>
         <ul class="stat-list">
           <li><strong>0.03–0.09%</strong> error between the amount dispensed and the calculated amount, thanks to the circuit's very low latency</li>
           <li><strong>2</strong> working prototypes, built partly from recycled parts</li>
+          <li><strong>Still in use:</strong> the control circuit I built runs on the machine today</li>
         </ul>
         <p>After the second prototype, the project was handed to an engineer with eight more years of experience. My recommendations for moving forward were taken into account and implemented, which made for a smooth transition.</p>
       </div>
@@ -100,8 +120,8 @@
             <img src="images/dispense%20sysetmcir.jpg" alt="Control circuit enclosure for the dispensing system" class="card-img" loading="lazy">
             <div class="card-body">
               <h3>Control Circuit</h3>
-              <p>A circuit that controls the pneumatic system from the ground and runs it on a set timer.</p>
-              <ul><li>Solenoid valve switched by a relay timer</li><li>Latency low enough to stay within 0.03–0.09% of the calculated amount</li></ul>
+              <p>Steps the dispenser's 24 V supply down to 5 V to run a relay timer that controls the solenoid valve.</p>
+              <ul><li>Soldered, with a machined clear acrylic front panel</li><li>Latency low enough to stay within 0.03–0.09% of the calculated amount</li><li>Still in use on the machine</li></ul>
             </div>
           </div>
           <div class="work-card">
@@ -126,7 +146,7 @@
 
         <div class="project-page" style="padding: 2.5rem 0 0;">
           <h3>Fluid Simulation: OpenFOAM to Fusion CFD</h3>
-          <p>I spent about a week and a half running fluid simulations in OpenFOAM, setting up the constraints and the fluid's behavior by hand in the terminal. OpenFOAM didn't give me strong results, but working through it taught me how a CFD setup actually works under the hood. When I moved to Fusion's CFD trial, I got much better results, much faster, because of everything OpenFOAM had forced me to learn.</p>
+          <p>To get the fluid dispensing evenly, I needed to understand how it would flow through the line. I spent about a week and a half running fluid simulations in OpenFOAM, setting up the constraints and the fluid's behavior by hand in the terminal. OpenFOAM didn't give me strong results, but working through it taught me how a CFD setup actually works under the hood. When I moved to Fusion's CFD trial, I got much better results, much faster, because of everything OpenFOAM had forced me to learn.</p>
           <p>The fluid properties and simulation details are proprietary, so I can't share specifics or images here.</p>
         </div>
       </div>
@@ -137,7 +157,7 @@
         <p class="label">Takeaways</p>
         <h2>Skills I built</h2>
         <ul class="tags">
-          <li>Pneumatics</li><li>Circuit design</li><li>MATLAB</li><li>Mechanics of materials</li><li>Material selection</li><li>Prototyping</li><li>OpenFOAM</li><li>Fusion CFD</li>
+          <li>Pneumatics</li><li>Circuit design</li><li>Soldering</li><li>Machining</li><li>MATLAB</li><li>Mechanics of materials</li><li>Material selection</li><li>Prototyping</li><li>OpenFOAM</li><li>Fusion CFD</li><li>Flow testing</li>
         </ul>
       </div>
     </section>
