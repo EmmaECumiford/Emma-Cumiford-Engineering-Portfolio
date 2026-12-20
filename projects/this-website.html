@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>This Website | Emma Cumiford</title>
+  <meta name="description" content="Robotics engineering portfolio of Emma Cumiford, Arizona State University.">
+  <!-- Free fonts from Google Fonts: Michroma (wide headings) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* ===== The portal: a live, shrunken copy of this page ===== */
+    .portal { display: block; max-width: 640px; margin: 2rem auto 0.5rem; text-decoration: none; text-align: center; }
+    .portal-frame {
+      position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+      border: 2px solid var(--accent, #4a90e2); border-radius: 12px;
+      box-shadow: 0 0 40px rgba(74, 144, 226, 0.35);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .portal:hover .portal-frame, .portal:focus-visible .portal-frame { transform: scale(1.02); box-shadow: 0 0 60px rgba(74, 144, 226, 0.55); }
+    /* The iframe is drawn 2.5x bigger, then shrunk to 40%, so it looks like a mini screenshot */
+    .portal-frame iframe {
+      position: absolute; top: 0; left: 0; width: 250%; height: 250%;
+      transform: scale(0.4); transform-origin: top left; border: 0; pointer-events: none;
+    }
+    .portal-label { display: inline-block; margin-top: 1rem; font-weight: 600; font-size: 1.1rem; }
+    /* Zoom "through" the portal when clicked */
+    .portal.entering .portal-frame { transform: scale(3); opacity: 0; transition: transform 0.7s ease-in, opacity 0.7s ease-in; }
+    @media (prefers-reduced-motion: reduce) {
+      .portal-frame, .portal.entering .portal-frame { transition: none; }
+    }
+    /* Inside the preview copy, the portal turns into a plain box so it doesn't go on forever */
+    .portal-end { aspect-ratio: 16 / 10; display: grid; place-items: center; border: 2px dashed rgba(255,255,255,0.3); border-radius: 12px; opacity: 0.7; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION (same on every page) ===== -->
+  <header class="nav page-nav">
+    <div class="container nav-inner">
+      <a href="../index.html" class="logo">EMMA C.</a>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../projects.html" class="active">Projects</a>
+        <a href="../internship.html">Internship</a>
+        <a href="../about.html">About</a>
+        <a href="../resume.pdf" class="nav-box" target="_blank">Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container project-page">
+    <a href="../projects.html" class="back-link">← All projects</a>
+
+    <h1>This Website</h1>
+    <p class="project-meta">Personal project · HTML, CSS and JavaScript · Hosted free on GitHub Pages</p>
+
+    <h2>Overview</h2>
+    <p>You're looking at it. I wanted a portfolio that felt like me instead of a template, so I built this site from plain HTML, CSS and JavaScript, with no website builder, and host it for free on GitHub Pages. The space theme isn't just decoration: most of my work is aimed at space and the ocean, and I wanted the site to feel like where I want to go.</p>
+
+    <h2>See it in action</h2>
+    <p>This project is best experienced live. Click below.</p>
+
+    <a href="this-website.html" class="portal" id="portal">
+      <div class="portal-frame" id="portal-frame">
+        <iframe src="this-website.html?preview=1" title="Preview of this page" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+      </div>
+      <span class="portal-label">Click here to see the project in action!</span>
+    </a>
+    <p style="text-align: center; opacity: 0.7; font-size: 0.9rem;">(Yes, it's this page. That's the project.)</p>
+
+    <h2>What the JavaScript does</h2>
+    <ul>
+      <li><strong>Starfield:</strong> the stars drifting behind every page</li>
+      <li><strong>Rocket scroll tracker:</strong> shows how far down the page you've scrolled</li>
+      <li><strong>Project filters:</strong> the buttons on the Projects page that sort projects by club, class or status</li>
+      <li><strong>Copy email button:</strong> copies my address on the home page, for visitors whose computer has no email app set up</li>
+      <li><strong>This portal:</strong> a live, shrunken copy of this page that loads itself, and zooms you "through" it when you click</li>
+    </ul>
+
+    <h2>How I built it</h2>
+    <!-- EDIT: make this match how you actually built it -->
+    <p>I built the site with an AI assistant as a coding partner, then customized, debugged and maintained it myself. I can explain and fix every part of it, which is the real skill. Along the way I learned how pages link together, how CSS rules override each other, why file names have to match exactly, and how to keep a site fast by compressing images.</p>
+
+    <h2>Challenges</h2>
+    <ul>
+      <li><strong>File names:</strong> GitHub Pages cares about capital letters and spelling, so one extra letter in a photo's name breaks it</li>
+      <li><strong>CSS conflicts:</strong> fixing spacing and stretched photos meant learning which rules win when two disagree</li>
+      <li><strong>The infinite portal:</strong> a page that shows itself would load itself forever, so the preview copy swaps its own portal for a plain box</li>
+    </ul>
+
+    <!-- EDIT: put in your real GitHub repo link -->
+    <p><a href="https://github.com/emmaecumiford" target="_blank" rel="noopener">View the source code on GitHub →</a></p>
+
+    <h2>Tools</h2>
+    <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li><li>VS Code</li></ul>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Emma Cumiford</span>
+      <span>
+        <a href="mailto:emma.cumiford@gmail.com">Email</a> ·
+        <a href="https://www.linkedin.com/in/emmacumiford" target="_blank">LinkedIn</a>
+      </span>
+      <a href="../index.html" class="logo">EMMA C.</a>
+    </div>
+  </footer>
+
+  <!-- stars + rocket scroll tracker + project filters -->
+  <script src="../script.js"></script>
+  <script>
+    {
+      const portal = document.getElementById('portal');
+      const frame = document.getElementById('portal-frame');
+      const isPreview = new URLSearchParams(location.search).has('preview');
+
+      if (isPreview) {
+        // We're the tiny copy inside the portal: stop the loop here
+        frame.innerHTML = '<div class="portal-end">∞</div>';
+        frame.className = '';
+        portal.removeAttribute('href');
+      } else {
+        // We're the real page: zoom "through" the portal, then reload this same page
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        portal.addEventListener('click', (e) => {
+          if (reduceMotion) return;
+          e.preventDefault();
+          portal.classList.add('entering');
+          setTimeout(() => { window.scrollTo(0, 0); location.href = portal.href; }, 700);
+        });
+      }
+    }
+  </script>
+</body>
+</html>
