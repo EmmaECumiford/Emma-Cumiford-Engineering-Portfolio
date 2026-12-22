@@ -32,11 +32,11 @@
       <div class="container">
         <p class="label">Experience</p>
         <h1>Engineering Internship</h1>
-        <p>I joined RokPaper as an industrial manufacturing engineering intern in May 2026, and was hired on part time afterward. My main project was designing a system to dispense a non-Newtonian fluid for industrial manufacturing.</p>
+        <p>I joined RokPaper Packaging as an industrial manufacturing engineering intern in May 2026, and was hired on in August as a part-time industrial manufacturing technician. My main project was designing a system to dispense a non-Newtonian fluid for industrial manufacturing. Alongside it, I handled technician work, general maintenance, and safety and code compliance in the warehouse.</p>
         <div class="info-row">
-          <div><span>Company</span><strong>RokPaper</strong></div>
-          <div><span>Role</span><strong>Industrial Manufacturing Engineering Intern, now part time</strong></div>
-          <div><span>Dates</span><strong>May 2026 – Present</strong></div>
+          <div><span>Company</span><strong>RokPaper Packaging</strong></div>
+          <div><span>Role</span><strong>Industrial Manufacturing Technician (part time), previously Engineering Intern</strong></div>
+          <div><span>Dates</span><strong>Intern: May – Aug 2026<br>Technician: Aug 2026 – Present</strong></div>
           <div><span>Location</span><strong>Mesa, AZ</strong></div>
         </div>
       </div>
@@ -49,7 +49,7 @@
           <div class="feature-text">
             <p class="label">Main Project</p>
             <h2>Dispensing System</h2>
-            <p>A pneumatic system that dispenses precise amounts of a non-Newtonian fluid for industrial manufacturing. I designed and built the first two prototypes, from the control circuit to the frame.</p>
+            <p>RokPaper Packaging's proprietary manufacturing process called for a machine that dispenses precise amounts of a non-Newtonian fluid on an industrial assembly line. I designed, modeled, built and tested the first two prototypes, including their pneumatic, electrical and mechanical systems. That infrastructure was kept and further automated for final production.</p>
             <ul class="tags"><li>Pneumatics</li><li>Circuits</li><li>MATLAB simulation</li><li>CFD</li><li>Mechanics of materials</li></ul>
           </div>
           <div class="feature-img">
@@ -60,7 +60,28 @@
 
       <div class="container project-page" style="padding-top: 0;">
         <h2>The problem</h2>
-        <p>The fluid is non-Newtonian, meaning its thickness changes with how it's pushed, which makes it hard to dispense in consistent amounts. The company needed a system that could dispense set amounts reliably, using materials that could handle the fluid.</p>
+        <h3>Mission</h3>
+        <p>Replace a fully manual step on the assembly line with a machine that dispenses very specific amounts of a non-Newtonian fluid into several different areas of each product. Done by hand, the process produced <strong>8 products a day</strong>.</p>
+
+        <h3>Criteria</h3>
+        <ul>
+          <li><strong>Speed:</strong> 46 dispenses in 40 seconds</li>
+          <li><strong>Precision:</strong> very specific, repeatable amounts into multiple areas of each product, using a non-Newtonian fluid whose thickness changes with how it's pushed</li>
+          <li><strong>Motion:</strong> dispense evenly while moving in the X, Y and Z axes</li>
+          <li><strong>Tubing:</strong> handle high pressure while staying flexible</li>
+          <li><strong>Integration:</strong> connect to the line's existing tank system and run from its 24 V power board, using in-budget 5 V components</li>
+          <li><strong>Budget:</strong> extremely tight, so I built much of the system from recycled materials</li>
+          <li><strong>Timeline:</strong> 3 months, alongside my other warehouse duties</li>
+        </ul>
+
+        <h3>Results</h3>
+        <ul>
+          <li><strong>8 → 192 products a day</strong> with my prototypes, 24 times the manual rate, saving many labor hours</li>
+          <li><strong>0.03%</strong> error margin on the amount dispensed each time</li>
+          <li><strong>7 minutes</strong> for all 46 dispenses with my prototypes, cut to <strong>2 minutes</strong> by later iterations working toward the 40-second target</li>
+          <li><strong>576 products in a two-day turnover</strong> after handoff, from the next steps I recommended</li>
+          <li><strong>Still in production:</strong> my pneumatic, electrical and control systems, with the mechanical structure since automated and upgraded on the same design</li>
+        </ul>
 
         <h2>What I did</h2>
         <ul>
@@ -75,7 +96,7 @@
         </ul>
 
         <h2>Dispensing evenly on a moving axis</h2>
-        <p>A big part of the project was getting the fluid to come out evenly. The dispenser rides on an X axis, so it's constantly moving while it dispenses. On top of that, the path to the valve matters: in fluid dynamics, even a single right-angle bend 30 feet up the line can change how the fluid comes out.</p>
+        <p>A big part of the project was getting the fluid to come out evenly. The dispenser moves in the X, Y and Z axes, so it's constantly moving while it dispenses. On top of that, the path to the valve matters: in fluid dynamics, even a single right-angle bend 30 feet up the line can change how the fluid comes out.</p>
         <ul>
           <li>Used CFD simulation to understand how the line's layout affects flow at the valve</li>
           <li>Tested how the fluid actually flows through the pipes I was using</li>
@@ -92,13 +113,9 @@
         </ul>
         <p>This circuit is still in use on the machine today. Its trigger has since been embedded into a more automated system.</p>
 
-        <h2>Results</h2>
-        <ul class="stat-list">
-          <li><strong>0.03–0.09%</strong> error between the amount dispensed and the calculated amount, thanks to the circuit's very low latency</li>
-          <li><strong>2</strong> working prototypes, built partly from recycled parts</li>
-          <li><strong>Still in use:</strong> the control circuit I built runs on the machine today</li>
-        </ul>
-        <p>After the second prototype, the project was handed to an engineer with eight more years of experience. My recommendations for moving forward were taken into account and implemented, which made for a smooth transition.</p>
+        <h2>The handoff</h2>
+        <p>After my second prototype, the project was handed to an engineer with eight more years of experience. I laid out what I thought the next steps should be, and they were taken on and implemented. Building on that, the next iterations cut the dispensing cycle from 7 minutes to 2 and reached 576 products in a two-day turnover.</p>
+        <p>The pneumatic, electrical and control systems I built are all still running on the machine today. The mechanical structure has been further automated and upgraded, but it's still built on the same idea.</p>
       </div>
     </section>
 
@@ -121,7 +138,7 @@
             <div class="card-body">
               <h3>Control Circuit</h3>
               <p>Steps the dispenser's 24 V supply down to 5 V to run a relay timer that controls the solenoid valve.</p>
-              <ul><li>Soldered, with a machined clear acrylic front panel</li><li>Latency low enough to stay within 0.03–0.09% of the calculated amount</li><li>Still in use on the machine</li></ul>
+              <ul><li>Soldered, with a machined clear acrylic front panel</li><li>Latency low enough to keep each dispense within a 0.03% error margin</li><li>Still in use on the machine</li></ul>
             </div>
           </div>
           <div class="work-card">
